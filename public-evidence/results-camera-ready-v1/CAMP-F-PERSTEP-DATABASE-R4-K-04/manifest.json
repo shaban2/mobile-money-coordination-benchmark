@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 5,
+  "composeProject": "lubanga-coordination-revision",
+  "pilotSessionId": "campaign-87961",
+  "createdAt": "2026-12-19T06:53:36.434Z",
+  "study": {
+    "factor": "coordination architecture",
+    "comparedLevels": [
+      "REST orchestration",
+      "Kafka choreography"
+    ],
+    "fixedClientMode": "async",
+    "fixedNetworkProfile": "standard",
+    "stage": "PILOT_ONLY",
+    "plannedMeasuredRuns": 45,
+    "pilotProtocolId": "camera-ready-lubanga-camera-ready-v1"
+  },
+  "run": {
+    "conditionId": "K-A",
+    "composeProfile": "kafka-async",
+    "gatewayPort": 8184,
+    "apiPort": 8084,
+    "runId": "CAMP-F-PERSTEP-DATABASE-R4-K-04",
+    "block": "CAMPAIGN",
+    "studyBlock": "F",
+    "cell": "F-PERSTEP-DATABASE-R4",
+    "phase": "fault",
+    "offeredRate": 4,
+    "offeredLoadPercent": null,
+    "repetition": 4,
+    "executionBlock": "F-SCHEDULING-4",
+    "networkProfile": "standard",
+    "faultScenario": "database-delay",
+    "randomSeed": "lubanga-camera-ready-v1:F-SCHEDULING:4",
+    "timing": {
+      "warmupDuration": "5m",
+      "measurementDuration": "10m"
+    },
+    "variant": {
+      "outboxPollMs": 50,
+      "outboxDispatchMode": "serial",
+      "workerConcurrency": 4,
+      "schedulingMode": "per-step"
+    },
+    "sequence": 41,
+    "sustainableRate": 0
+  },
+  "workloadNamespace": "camp-f-perstep-database-r4-k-04-1797663201718",
+  "resourceServices": [
+    "kafka-async",
+    "gateway-kafka-async",
+    "postgres",
+    "toxiproxy",
+    "adapter-service",
+    "callback-receiver",
+    "prometheus",
+    "grafana",
+    "redpanda"
+  ],
+  "diagnostics": {
+    "schemaVersion": 1,
+    "enabled": true,
+    "slowMs": 10,
+    "maxSpans": 20000,
+    "intervalMs": 1000,
+    "eventLoopResolutionMs": 10,
+    "maxSamples": 4096,
+    "role": "supplemental diagnostic timing; not a scientific endpoint or threshold"
+  },
+  "deepDiagnostics": {
+    "enabled": true,
+    "databaseIntervalMs": 250,
+    "cumulativeCounterIntervalMs": 1000,
+    "databaseObserverConnections": 1,
+    "databaseMaxSamples": 8192,
+    "linuxCapture": "each docker-stats cycle, actual timestamps and collection cost recorded",
+    "scope": "PostgreSQL plus Linux VM kernel and application-container cgroup, not macOS per-process pressure",
+    "limitation": "Sampling can miss brief waits; observer adds overhead; cumulative statistics can lag. No causal attribution or capacity threshold."
+  },
+  "lifecycle": {
+    "warmupDuration": "5m",
+    "measurementDuration": "10m",
+    "drainSeconds": 600,
+    "faultAtSeconds": 240,
+    "adapterCrashSeconds": 30,
+    "databaseFaultSeconds": 60,
+    "databaseLatencyMs": 100
+  },
+  "checksums": {
+    "sourceSnapshotSha256": "bb86698d77531a74cd8701b31e270f013aebc71e96a21944c554106af8dea528",
+    "matrixSha256": "55eca926b2533befbf387d5cc01790467e9db5b51cefc81135134e7b073da962",
+    "composeSha256": "13b612f751ff897d15eda17d98eb25a127a263b558a5e83c9e33dca8e540cd65",
+    "packageLockSha256": "a8b4d522188c8a5c862d074bb9b428de50661f3fcc2f44868e47ad1d27133aaf",
+    "frozenComposeSha256": "0fd9e5f4350cf8d7884d10633cc934c9c4d34602f70df247a23d9412e51d6567"
+  },
+  "sourceRevision": "c46b3e8517a7ade45675dd5e2c0dae281909c8c0",
+  "dirtyFiles": [
+    "?? results-camera-ready-pilot-v1/",
+    "?? results-camera-ready-v1/",
+    "?? results-revision-pilot-v1/",
+    "?? results-revision-pilot-v2/"
+  ],
+  "host": {
+    "hostname": "capture-host",
+    "platform": "darwin",
+    "release": "27.2.0",
+    "cpuModel": "Apple M2",
+    "cpuCount": 8,
+    "totalMemoryBytes": 17179869184,
+    "freeMemoryBytesAtCapture": 83345408
+  },
+  "clock": {
+    "latency": "API ingress to COMMIT acknowledgement on application clock",
+    "workload": "k6 scenario.startTime on shared Docker host",
+    "wallClockUtc": "2026-12-19T06:53:36.598Z",
+    "monotonicNanoseconds": "2769117870859791"
+  },
+  "tools": {
+    "node": "v24.14.0",
+    "npm": "11.9.0",
+    "docker": "Docker version 29.2.1, build a5c7197",
+    "compose": "Docker Compose version v5.0.2",
+    "k6Image": "grafana/k6:1.8.0"
+  },
+  "containerImages": [
+    [
+      {
+        "ID": "sha256:6cda9b54066ed6b461eef726217ac79a40723d2e5d67d5c0eed47eccec39262d",
+        "ContainerName": "lubanga-coordination-revision-gateway-kafka-async-1",
+        "Repository": "sha256",
+        "Tag": "6cda9b54066ed6b461eef726217ac79a40723d2e5d67d5c0eed47eccec39262d",
+        "Platform": "linux/arm64",
+        "Size": 63735868,
+        "Created": "2026-12-18T12:18:20.794791547Z",
+        "LastTagTime": "2026-12-18T12:57:30.808646552Z"
+      },
+      {
+        "ID": "sha256:7e56427eee71f88219f5c862f0b331840db3b1f88607b77e16d2291902acbd4f",
+        "ContainerName": "lubanga-coordination-revision-toxiproxy-init-1",
+        "Repository": "sha256",
+        "Tag": "7e56427eee71f88219f5c862f0b331840db3b1f88607b77e16d2291902acbd4f",
+        "Platform": "linux/arm64",
+        "Size": 67066868,
+        "Created": "2026-12-18T12:57:31.126632802Z",
+        "LastTagTime": "2026-12-18T12:57:31.445462635Z"
+      },
+      {
+        "ID": "sha256:42fe88a8d7301821b323c52af5f69311804c0ab45d8d664bff6407c995878d8a",
+        "ContainerName": "lubanga-coordination-revision-kafka-async-1",
+        "Repository": "sha256",
+        "Tag": "42fe88a8d7301821b323c52af5f69311804c0ab45d8d664bff6407c995878d8a",
+        "Platform": "linux/arm64",
+        "Size": 67066865,
+        "Created": "2026-12-18T12:57:31.126632802Z",
+        "LastTagTime": "2026-12-18T12:57:31.441977177Z"
+      },
+      {
+        "ID": "sha256:b545ad6354be8883aa772382eb52ce1e96e1d9b4e83e7a6a2622407b24fefa36",
+        "ContainerName": "lubanga-coordination-revision-callback-receiver-1",
+        "Repository": "sha256",
+        "Tag": "b545ad6354be8883aa772382eb52ce1e96e1d9b4e83e7a6a2622407b24fefa36",
+        "Platform": "linux/arm64",
+        "Size": 67066871,
+        "Created": "2026-12-18T12:57:31.126632802Z",
+        "LastTagTime": "2026-12-18T12:57:31.446516969Z"
+      },
+      {
+        "ID": "sha256:b0ae311af06228bcfd4a620504b653db80f5b91e94dc3dc2a5b7dab202bcde20",
+        "ContainerName": "lubanga-coordination-revision-grafana-1",
+        "Repository": "sha256",
+        "Tag": "b0ae311af06228bcfd4a620504b653db80f5b91e94dc3dc2a5b7dab202bcde20",
+        "Platform": "linux/arm64",
+        "Size": 196297285,
+        "Created": "2026-02-23T21:30:02.388357597Z",
+        "LastTagTime": "2026-08-17T09:06:05.203294751Z"
+      },
+      {
+        "ID": "sha256:9378ed52a28bc50edc1350f936f518f31fa95f0d15917d6eb40b8e376d1a214e",
+        "ContainerName": "lubanga-coordination-revision-toxiproxy-1",
+        "Repository": "sha256",
+        "Tag": "9378ed52a28bc50edc1350f936f518f31fa95f0d15917d6eb40b8e376d1a214e",
+        "Platform": "linux/arm64",
+        "Size": 6975652,
+        "Created": "2025-03-18T13:12:13.175597728Z",
+        "LastTagTime": "2026-08-17T08:28:04.449024751Z"
+      },
+      {
+        "ID": "sha256:faeac3633ee16c498a7864ee61084d86b452b1b9f58d0edaca4da9702dab0578",
+        "ContainerName": "lubanga-coordination-revision-adapter-service-1",
+        "Repository": "sha256",
+        "Tag": "faeac3633ee16c498a7864ee61084d86b452b1b9f58d0edaca4da9702dab0578",
+        "Platform": "linux/arm64",
+        "Size": 67066869,
+        "Created": "2026-12-18T12:57:31.126632802Z",
+        "LastTagTime": "2026-12-18T12:57:31.447514844Z"
+      },
+      {
+        "ID": "sha256:3c42b892cf723fa54d2f262c37a0e1f80aa8c8ddb1da7b9b0df9455a35a7f893",
+        "ContainerName": "lubanga-coordination-revision-prometheus-1",
+        "Repository": "sha256",
+        "Tag": "3c42b892cf723fa54d2f262c37a0e1f80aa8c8ddb1da7b9b0df9455a35a7f893",
+        "Platform": "linux/arm64",
+        "Size": 98146559,
+        "Created": "2026-07-10T08:49:11.358103752Z",
+        "LastTagTime": "2026-08-17T09:05:33.842439626Z"
+      },
+      {
+        "ID": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+        "ContainerName": "lubanga-coordination-revision-postgres-1",
+        "Repository": "sha256",
+        "Tag": "18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+        "Platform": "linux/arm64/v8",
+        "Size": 115030665,
+        "Created": "2026-08-13T19:17:36.198761367Z",
+        "LastTagTime": "2026-08-17T08:23:46.34483909Z"
+      },
+      {
+        "ID": "sha256:e61a2b5ad26a7c37b50d04c4df42db84e5ddebaa2a453143942fb621b1b09498",
+        "ContainerName": "lubanga-coordination-revision-redpanda-1",
+        "Repository": "sha256",
+        "Tag": "e61a2b5ad26a7c37b50d04c4df42db84e5ddebaa2a453143942fb621b1b09498",
+        "Platform": "linux/arm64",
+        "Size": 113453353,
+        "Created": "2026-07-24T10:31:58.880603035Z",
+        "LastTagTime": "2026-08-17T08:28:29.856394055Z"
+      }
+    ]
+  ]
+}

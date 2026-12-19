@@ -165,6 +165,13 @@ async function waitForGateway(run) {
         || config.workerConcurrency !== run.variant.workerConcurrency)) {
         throw new Error(`Runtime settings do not match the ${run.runId} variant.`);
       }
+      if (run.variant && expectedCoordination === 'kafka' && (config.schedulingMode !== (run.variant.schedulingMode ?? 'shared')
+        || config.kafkaRebalanceTimeoutMs !== (run.variant.rebalanceTimeoutMs ?? 60_000))) throw new Error(`Kafka settings do not match the ${run.runId} variant.`);
+      if (run.variant) {
+        const adapter = await fetchJson('http://127.0.0.1:8095/health');
+        if (adapter.delayMs !== (run.variant.providerDelayMs ?? 25) || adapter.delaySigma !== (run.variant.providerDelaySigma ?? 0)
+          || adapter.delaySeed !== run.randomSeed) throw new Error(`Provider delay does not match the ${run.runId} variant.`);
+      }
       const callback = await fetchJson(`http://127.0.0.1:${run.gatewayPort}/deliveries`);
       if (!Array.isArray(callback?.deliveries)) throw new Error('Callback receiver was not ready.');
       return;

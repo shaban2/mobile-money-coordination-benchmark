@@ -33,7 +33,7 @@ Timing: no-fault and ladder runs warm up for 2 min and measure for 4 min. Fault 
 
 - `scripts/campaign.mjs freeze <root>` builds the images and records the source, schedule and compose hashes in `<root>/freeze.json`, with a copy of the source in `source-snapshot.tar.gz`. `run` refuses to start a run if any hash changed or if other containers are running.
 - The schedule (`campaign-schedule.json`) is generated from a seed by `buildCampaign` in `src/experiment/campaign.js`. Blocks are interleaved, and in each paired cell about half of the pairs run REST first.
-- The main campaign (`results-revision-campaign-v2`, 181 runs) used five repetitions for the 8-worker cell, the database restart and the broker kill. Five pairs cannot reach p < 0.05 in an exact sign test, so these three cells were extended to ten in `results-revision-extension-v1` (25 runs) with the same source hash. That root also holds the rerun of the one setup failure (`CAMP-C-BATCHED-DATABASE-R4-K-03`). Every attempt is kept.
+- The main campaign (`results-revision-campaign-v2`, 181 runs) used five repetitions for the 8-worker cell, the database restart and the broker kill. Five pairs cannot reach p < 0.05 in an exact sign test, so these three cells were extended to ten in `results-revision-extension-v1` (25 runs) with the same source hash. The extension was not blind. It was frozen on 2026-11-08 after 87 of the 181 runs had finished, including all five 8-worker pairs, in which REST was ahead every time. Two of the ten database-restart runs and two of the five broker runs had also finished. That root also holds the rerun of the one setup failure (`CAMP-C-BATCHED-DATABASE-R4-K-03`). Every attempt is kept.
 - Before the freeze, 13 short functional test runs checked the new faults and settings with shorter timing. They are not reported and are not part of the public evidence.
 - Predictions for the polling, dispatch and worker tests were written before the campaign: `.research/revision-v2/PREDICTIONS.md`.
 
@@ -112,7 +112,11 @@ node scripts/analyze-campaign.mjs results-my-campaign
 - `power-log.txt` is our laptop's record of switching between mains and battery. Move it aside, or the analysis applies our record to your runs and marks them all as on battery. Without it, the battery fields stay empty. To fill them for your own Mac, put your own switches in that file, one per line as `date time AC` or `date time Batt`, for example `2026-11-10 18:23:53 AC`. The script reads these times as UTC+7, so convert yours to that time zone. `pmset -g log` lists the switches.
 - The code you run is the current code. It differs from the code our runs used only by later additions outside transfer processing, such as the Swagger page. Our runs' exact application code is in `public-evidence/results-revision-campaign-v2/source-snapshot-application.tar.gz`, with its hash in that root's `freeze.json`.
 
-**The extension.** Our `results-revision-extension-v1` schedule was written separately, after the main campaign. Its `campaign-schedule.json` records what it extends and why. No command regenerates it. `freeze` only writes the full campaign schedule, so extending your own campaign the same way needs a hand-written schedule in a new root.
+**The extension.** Our `results-revision-extension-v1` schedule was written separately, while the main campaign was still running (see "Order, freeze and extension"). Its `campaign-schedule.json` records what it extends and why. The "after the main campaign" in that file refers to the order of execution. No command regenerates it. `freeze` only writes the full campaign schedule, so extending your own campaign the same way needs a hand-written schedule in a new root.
+
+## Later tests
+
+Fifty more runs in December 2026 tested step priority, a slower provider and the Kafka rebalance timeout. See [CAMERA_READY_TESTS.md](CAMERA_READY_TESTS.md). Its analysis script also adds Hodges-Lehmann intervals for the five main contrasts here and repeats them with qualified pairs only.
 
 ## Two findings about configuration
 

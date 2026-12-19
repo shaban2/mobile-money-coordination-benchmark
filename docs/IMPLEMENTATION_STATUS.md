@@ -2,6 +2,10 @@
 
 > **Status (12 November 2026).** The replicated campaign has run: 207 runs on one frozen build, described in [REPLICATED_CAMPAIGN.md](REPLICATED_CAMPAIGN.md). The items added for it are listed first. The 96-run matrix and the September readiness gates further down were not used, and are kept as a record.
 
+## Added for the camera-ready tests (December 2026)
+
+- Step priority for Kafka workers, a variable provider delay and an adjustable rebalance timeout, all off by default. 50 runs, described in [CAMERA_READY_TESTS.md](CAMERA_READY_TESTS.md).
+
 ## Added for the replicated campaign
 
 - Seeded, interleaved campaign schedule with order-balanced pairs, frozen source and images, and host checks (`scripts/campaign.mjs`, `src/experiment/campaign.js`).

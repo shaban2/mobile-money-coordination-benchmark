@@ -24,6 +24,8 @@ const system = createSystem({
   workerConcurrency: Number(process.env.WORKER_CONCURRENCY ?? 4),
   outboxPollIntervalMs: Number(process.env.OUTBOX_POLL_MS ?? 50),
   outboxDispatchMode: process.env.OUTBOX_DISPATCH_MODE ?? 'serial',
+  schedulingMode: process.env.SCHEDULING_MODE ?? 'shared',
+  kafkaRebalanceTimeoutMs: Number(process.env.KAFKA_REBALANCE_TIMEOUT_MS ?? 60_000),
   diagnosticsEnabled: process.env.DIAGNOSTICS_ENABLED === 'true',
   databaseDiagnosticsEnabled: process.env.DATABASE_DIAGNOSTICS_ENABLED === 'true'
 });

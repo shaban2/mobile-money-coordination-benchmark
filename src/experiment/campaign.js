@@ -61,6 +61,38 @@ export function buildCampaign({ seed, replication = 10, secondary = 5, ladderRep
   return { schemaVersion: 1, kind: 'REVISION_CAMPAIGN', protocolId: `revision-campaign-${seed}`, expectedRunCount: runs.length, runs };
 }
 
+// The camera-ready tests: 45 runs on a new build, reported apart from the campaign.
+const arm = (cell, arch, variant = {}) => ({ cell, arch, variant: { ...DEFAULT_VARIANT, ...variant } });
+const CAMERA_READY = [
+  { test: 'F-SCHEDULING', block: 'F', rate: 4, fault: 'database-delay', timing: TIMING.long, arms: [
+    arm('F-DEFAULT-DATABASE-R4', 'R'), arm('F-DEFAULT-DATABASE-R4', 'K'), arm('F-OLDEST-DATABASE-R4', 'K', { schedulingMode: 'oldest-first' }),
+    arm('F-LATER-DATABASE-R4', 'K', { schedulingMode: 'later-first' }), arm('F-PERSTEP-DATABASE-R4', 'K', { schedulingMode: 'per-step' })] },
+  { test: 'G-PROVIDER', block: 'G', rate: 4, fault: 'none', timing: TIMING.short, arms: ['R', 'K'].map((arch) =>
+    arm('G-PROVIDER500-NOFAULT-R4', arch, { providerDelayMs: 500, providerDelaySigma: .5 })) },
+  { test: 'H-REJOIN', block: 'H', rate: 4, fault: 'app-kill', timing: TIMING.long, arms: [
+    arm('H-REBALANCE60-APPKILL-R4', 'K'), arm('H-REBALANCE10-APPKILL-R4', 'K', { rebalanceTimeoutMs: 10_000 })] }
+];
+export function buildCameraReady({ seed, repetitions = 5 }) {
+  if (!seed) throw new Error('A campaign seed is required.');
+  const units = CAMERA_READY.flatMap(({ test, arms, ...shared }) => {
+    const base = shuffled(arms, seed, (a) => `${test}:${a.cell}:${a.arch}`);
+    return Array.from({ length: repetitions }, (_, i) => ({ key: `${test}:${i + 1}`,
+      // Rotation puts every arm in every position once over as many rounds as arms.
+      runs: base.map((_arm, k) => base[(k + i) % base.length]).map((a) => ({ ...makeRun({ ...shared, ...a, repetition: i + 1, seed }),
+        executionBlock: `${test}-${i + 1}`, randomSeed: `${seed}:${test}:${i + 1}` })) }));
+  });
+  const runs = shuffled(units, seed, (u) => u.key).flatMap((u) => u.runs).map((run, i) => ({ ...run, sequence: i + 1 }));
+  return { schemaVersion: 1, kind: 'REVISION_CAMPAIGN', protocolId: `camera-ready-${seed}`, expectedRunCount: runs.length, runs };
+}
+// One short run of every new setting. Never reported as evidence.
+export function buildCameraReadyPilot({ seed }) {
+  const timing = { warmupDuration: '1m', measurementDuration: '5m' };
+  const runs = buildCameraReady({ seed, repetitions: 1 }).runs
+    .filter((r) => r.variant.schedulingMode || r.variant.providerDelayMs || r.variant.rebalanceTimeoutMs)
+    .map((r, i) => ({ ...r, timing, runId: r.runId.replace('CAMP-', 'CAMP-P-'), sequence: i + 1 }));
+  return { schemaVersion: 1, kind: 'REVISION_CAMPAIGN', protocolId: `camera-ready-pilot-${seed}`, expectedRunCount: runs.length, runs };
+}
+
 // Reduced functional check of every new code path. Never reported as evidence.
 export function buildPilot({ seed }) {
   const timing = { warmupDuration: '1m', measurementDuration: '5m' };
@@ -98,5 +130,7 @@ export function environmentFor(run) {
   return { WARMUP_DURATION: run.timing.warmupDuration, MEASUREMENT_DURATION: run.timing.measurementDuration, DRAIN_SECONDS: '600',
     FAULT_AT_SECONDS: run.timing.measurementDuration === '5m' ? '120' : '240', ADAPTER_CRASH_SECONDS: '30', DATABASE_FAULT_SECONDS: '60',
     DATABASE_LATENCY_MS: '100', FAULT_SECONDS: '30', OUTBOX_POLL_MS: String(run.variant.outboxPollMs), OUTBOX_DISPATCH_MODE: run.variant.outboxDispatchMode,
-    WORKER_CONCURRENCY: String(run.variant.workerConcurrency) };
+    WORKER_CONCURRENCY: String(run.variant.workerConcurrency), SCHEDULING_MODE: run.variant.schedulingMode ?? 'shared',
+    KAFKA_REBALANCE_TIMEOUT_MS: String(run.variant.rebalanceTimeoutMs ?? 60_000), PROVIDER_DELAY_MS: String(run.variant.providerDelayMs ?? 25),
+    PROVIDER_DELAY_SIGMA: String(run.variant.providerDelaySigma ?? 0), PROVIDER_DELAY_SEED: run.randomSeed };
 }

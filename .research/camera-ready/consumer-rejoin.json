@@ -1,0 +1,75 @@
+{
+ "source": "KafkaJS \"Consumer has joined the group\" log line",
+ "runs": [
+  {
+   "runId": "CAMP-H-REBALANCE10-APPKILL-R4-K-01",
+   "rebalanceTimeoutMs": 10000,
+   "killedAt": "2026-12-19T03:17:11.145Z",
+   "rejoinedAt": "2026-12-19T03:17:52.659Z",
+   "rejoinMs": 10016
+  },
+  {
+   "runId": "CAMP-H-REBALANCE10-APPKILL-R4-K-02",
+   "rebalanceTimeoutMs": 10000,
+   "killedAt": "2026-12-19T02:49:02.919Z",
+   "rejoinedAt": "2026-12-19T02:49:44.422Z",
+   "rejoinMs": 10017
+  },
+  {
+   "runId": "CAMP-H-REBALANCE10-APPKILL-R4-K-03",
+   "rebalanceTimeoutMs": 10000,
+   "killedAt": "2026-12-19T05:17:33.897Z",
+   "rejoinedAt": "2026-12-19T05:18:15.555Z",
+   "rejoinMs": 10010
+  },
+  {
+   "runId": "CAMP-H-REBALANCE10-APPKILL-R4-K-04",
+   "rebalanceTimeoutMs": 10000,
+   "killedAt": "2026-12-19T07:33:25.172Z",
+   "rejoinedAt": "2026-12-19T07:34:06.703Z",
+   "rejoinMs": 10021
+  },
+  {
+   "runId": "CAMP-H-REBALANCE10-APPKILL-R4-K-05",
+   "rebalanceTimeoutMs": 10000,
+   "killedAt": "2026-12-18T13:06:53.811Z",
+   "rejoinedAt": "2026-12-18T13:07:35.335Z",
+   "rejoinMs": 10010
+  },
+  {
+   "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-01",
+   "rebalanceTimeoutMs": 60000,
+   "killedAt": "2026-12-19T03:32:33.019Z",
+   "rejoinedAt": "2026-12-19T03:34:04.622Z",
+   "rejoinMs": 60027
+  },
+  {
+   "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-02",
+   "rebalanceTimeoutMs": 60000,
+   "killedAt": "2026-12-19T02:33:40.012Z",
+   "rejoinedAt": "2026-12-19T02:35:11.526Z",
+   "rejoinMs": 60029
+  },
+  {
+   "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-03",
+   "rebalanceTimeoutMs": 60000,
+   "killedAt": "2026-12-19T05:32:56.760Z",
+   "rejoinedAt": "2026-12-19T05:34:28.355Z",
+   "rejoinMs": 60034
+  },
+  {
+   "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-04",
+   "rebalanceTimeoutMs": 60000,
+   "killedAt": "2026-12-19T07:18:01.742Z",
+   "rejoinedAt": "2026-12-19T07:19:33.285Z",
+   "rejoinMs": 60031
+  },
+  {
+   "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-05",
+   "rebalanceTimeoutMs": 60000,
+   "killedAt": "2026-12-18T13:22:15.901Z",
+   "rejoinedAt": "2026-12-18T13:23:47.461Z",
+   "rejoinMs": 60027
+  }
+ ]
+}

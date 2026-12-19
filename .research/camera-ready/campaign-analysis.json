@@ -1,0 +1,6638 @@
+{
+ "generatedAt": "2026-12-19T09:04:16.483Z",
+ "roots": [
+  "public-evidence/results-camera-ready-v1",
+  "public-evidence/results-camera-ready-followup-v1"
+ ],
+ "runCount": 50,
+ "statusCounts": {
+  "QUALIFIED": 47,
+  "CENSORED": 2,
+  "INVALID": 1
+ },
+ "safetyFailures": 0,
+ "transfersMeasured": 72734,
+ "nonQualified": [
+  {
+   "runId": "CAMP-F-DEFAULT-DATABASE-R4-K-04",
+   "root": "public-evidence/results-camera-ready-v1",
+   "status": "CENSORED",
+   "failedGates": [],
+   "pendingAfterDrain": 0,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   }
+  },
+  {
+   "runId": "CAMP-F-OLDEST-DATABASE-R4-K-01",
+   "root": "public-evidence/results-camera-ready-v1",
+   "status": "CENSORED",
+   "failedGates": [],
+   "pendingAfterDrain": 0,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   }
+  },
+  {
+   "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-04",
+   "root": "public-evidence/results-camera-ready-v1",
+   "status": "INVALID",
+   "failedGates": [
+    "architectureIsolated"
+   ],
+   "pendingAfterDrain": 0,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 367,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   }
+  }
+ ],
+ "definitions": {
+  "validRun": "QUALIFIED or CENSORED. CENSORED means a recovery criterion was not met within the observation window; measurement is otherwise valid.",
+  "doneExactInterval": "Correct transfers whose terminal commit falls inside [injectedAt, clearedAt].",
+  "doneWindowBased": "Sum over 30 s windows that end inside the fault interval (the v1 paper measure).",
+  "peakBacklog1s": "Maximum, at 1 s steps from injection to clearance + 120 s, of accepted transfers not yet terminal.",
+  "faultEraClearedSeconds": "Seconds after clearance until every transfer received before clearance was terminal.",
+  "latencyRestoredSeconds": "First 1 s step after clearance where p95 latency of transfers arriving in the next 10 s is within 10% of the p95 of arrivals in the 60 s before injection (at least 10 arrivals).",
+  "rateRestoredSeconds": "First 1 s step after clearance where completions in the next 10 s reach 90% of the pre-fault 60 s completion rate.",
+  "clientOutageSeconds": "Span from the first failed client request sent to the last failed request answered.",
+  "pairs": "REST and Kafka runs with the same repetition number; paired bootstrap of relative effect (Kafka-REST)/REST and exact sign randomization (src/experiment/analysis.js).",
+  "holm": "Holm adjustment across the five primary contrasts."
+ },
+ "primaryContrasts": [
+  {
+   "cell": "A-NOFAULT-R8",
+   "metric": "medianMs",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required.",
+   "holmAdjustedPValue": 1
+  },
+  {
+   "cell": "A-NOFAULT-R8",
+   "metric": "p95Ms",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required.",
+   "holmAdjustedPValue": 1
+  },
+  {
+   "cell": "A-DATABASE-R4",
+   "metric": "doneExactInterval",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required.",
+   "holmAdjustedPValue": 1
+  },
+  {
+   "cell": "A-ADAPTER-R4",
+   "metric": "doneExactInterval",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required.",
+   "holmAdjustedPValue": 1
+  },
+  {
+   "cell": "C-WORKERS8-DATABASE-R4",
+   "metric": "doneExactInterval",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required.",
+   "holmAdjustedPValue": 1
+  }
+ ],
+ "secondaryContrasts": [
+  {
+   "cell": "A-NOFAULT-R8",
+   "metric": "sutCpuCores",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required."
+  },
+  {
+   "cell": "A-NOFAULT-R8",
+   "metric": "sutMemoryMiB",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required."
+  },
+  {
+   "cell": "A-NOFAULT-R8",
+   "metric": "cpuCores",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required."
+  },
+  {
+   "cell": "A-NOFAULT-R8",
+   "metric": "memoryMiB",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required."
+  },
+  {
+   "cell": "A-DATABASE-R4",
+   "metric": "peakBacklog1s",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required."
+  },
+  {
+   "cell": "E-APPKILL-R4",
+   "metric": "failedRequests",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required."
+  },
+  {
+   "cell": "E-APPKILL-R4",
+   "metric": "clientOutageSeconds",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required."
+  },
+  {
+   "cell": "E-PARTITION-R4",
+   "metric": "failedRequests",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required."
+  },
+  {
+   "cell": "E-PGRESTART-R4",
+   "metric": "failedRequests",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required."
+  },
+  {
+   "cell": "A-ADAPTER-R4",
+   "metric": "peakBacklog1s",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required."
+  },
+  {
+   "cell": "A-DATABASE-R4",
+   "metric": "faultEraClearedSeconds",
+   "pairs": 0,
+   "restWins": 0,
+   "ties": 0,
+   "values": [],
+   "estimable": false,
+   "reason": "At least three complete finite pairs and a positive REST mean are required."
+  }
+ ],
+ "cells": {
+  "F-DEFAULT-DATABASE-R4|Kafka": {
+   "runs": 5,
+   "statuses": {
+    "QUALIFIED": 4,
+    "CENSORED": 1
+   },
+   "safetyFailures": 0,
+   "medianMs": {
+    "n": 5,
+    "median": 150,
+    "min": 149,
+    "max": 151
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 30052.2,
+    "min": 29139.9,
+    "max": 30915.6
+   },
+   "correctGoodput": {
+    "n": 5,
+    "median": 3.04,
+    "min": 3.04,
+    "max": 3.04
+   },
+   "doneExactInterval": {
+    "n": 5,
+    "median": 16,
+    "min": 14,
+    "max": 19
+   },
+   "doneWindowBased": {
+    "n": 5,
+    "median": 14,
+    "min": 11,
+    "max": 17
+   },
+   "peakBacklog1s": {
+    "n": 5,
+    "median": 170,
+    "min": 167,
+    "max": 173
+   },
+   "faultEraClearedSeconds": {
+    "n": 5,
+    "median": 1.9,
+    "min": 1.9,
+    "max": 2.5
+   },
+   "latencyRestoredSeconds": {
+    "n": 5,
+    "median": 2,
+    "min": 2,
+    "max": 2
+   },
+   "rateRestoredSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "windowRecoverySeconds": {
+    "n": 4,
+    "median": 119.7,
+    "min": 119.6,
+    "max": 119.8
+   },
+   "failedRequests": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "clientOutageSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "faultDurationSeconds": {
+    "n": 5,
+    "median": 60.13,
+    "min": 60.12,
+    "max": 60.15
+   },
+   "longestFaultEraSeconds": {
+    "n": 5,
+    "median": 57.2,
+    "min": 56.7,
+    "max": 58.5
+   },
+   "cpuCores": {
+    "n": 5,
+    "median": 0.274,
+    "min": 0.2709,
+    "max": 0.2865
+   },
+   "memoryMiB": {
+    "n": 5,
+    "median": 1103.1,
+    "min": 1093.2,
+    "max": 1114.3
+   },
+   "sutCpuCores": {
+    "n": 5,
+    "median": 0.252,
+    "min": 0.24899999999999997,
+    "max": 0.2619
+   },
+   "sutMemoryMiB": {
+    "n": 5,
+    "median": 448.9,
+    "min": 447.6,
+    "max": 450.29999999999995
+   },
+   "appCpuCores": {
+    "n": 5,
+    "median": 0.09,
+    "min": 0.0904,
+    "max": 0.0968
+   },
+   "appMemoryMiB": {
+    "n": 5,
+    "median": 72.6,
+    "min": 72,
+    "max": 73.6
+   },
+   "brokerMemoryMiB": {
+    "n": 5,
+    "median": 271,
+    "min": 270.5,
+    "max": 271.8
+   },
+   "brokerCpuCores": {
+    "n": 5,
+    "median": 0.027,
+    "min": 0.0269,
+    "max": 0.029
+   },
+   "postgresCpuCores": {
+    "n": 5,
+    "median": 0.073,
+    "min": 0.0718,
+    "max": 0.0752
+   }
+  },
+  "F-DEFAULT-DATABASE-R4|REST": {
+   "runs": 5,
+   "statuses": {
+    "QUALIFIED": 5
+   },
+   "safetyFailures": 0,
+   "medianMs": {
+    "n": 5,
+    "median": 54,
+    "min": 53,
+    "max": 55
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 19235.2,
+    "min": 19175.1,
+    "max": 19317.5
+   },
+   "correctGoodput": {
+    "n": 5,
+    "median": 3.04,
+    "min": 3.04,
+    "max": 3.04
+   },
+   "doneExactInterval": {
+    "n": 5,
+    "median": 73,
+    "min": 72,
+    "max": 74
+   },
+   "doneWindowBased": {
+    "n": 5,
+    "median": 73,
+    "min": 72,
+    "max": 73
+   },
+   "peakBacklog1s": {
+    "n": 5,
+    "median": 111,
+    "min": 111,
+    "max": 111
+   },
+   "faultEraClearedSeconds": {
+    "n": 5,
+    "median": 1,
+    "min": 0.9,
+    "max": 1
+   },
+   "latencyRestoredSeconds": {
+    "n": 5,
+    "median": 1,
+    "min": 1,
+    "max": 11
+   },
+   "rateRestoredSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "windowRecoverySeconds": {
+    "n": 5,
+    "median": 119.7,
+    "min": 119.7,
+    "max": 119.8
+   },
+   "failedRequests": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "clientOutageSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "faultDurationSeconds": {
+    "n": 5,
+    "median": 60.13,
+    "min": 60.13,
+    "max": 60.15
+   },
+   "longestFaultEraSeconds": {
+    "n": 5,
+    "median": 36.7,
+    "min": 36.5,
+    "max": 36.8
+   },
+   "cpuCores": {
+    "n": 5,
+    "median": 0.165,
+    "min": 0.1504,
+    "max": 0.1748
+   },
+   "memoryMiB": {
+    "n": 5,
+    "median": 815.6,
+    "min": 804.8,
+    "max": 826.5
+   },
+   "sutCpuCores": {
+    "n": 5,
+    "median": 0.149,
+    "min": 0.1363,
+    "max": 0.1522
+   },
+   "sutMemoryMiB": {
+    "n": 5,
+    "median": 162.2,
+    "min": 160.8,
+    "max": 164.1
+   },
+   "appCpuCores": {
+    "n": 5,
+    "median": 0.049,
+    "min": 0.0434,
+    "max": 0.0523
+   },
+   "appMemoryMiB": {
+    "n": 5,
+    "median": 63,
+    "min": 61.5,
+    "max": 64.5
+   },
+   "postgresCpuCores": {
+    "n": 5,
+    "median": 0.059,
+    "min": 0.0559,
+    "max": 0.0603
+   }
+  },
+  "F-LATER-DATABASE-R4|Kafka": {
+   "runs": 5,
+   "statuses": {
+    "QUALIFIED": 5
+   },
+   "safetyFailures": 0,
+   "medianMs": {
+    "n": 5,
+    "median": 150,
+    "min": 149,
+    "max": 152
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 25158.8,
+    "min": 24715.5,
+    "max": 25317.4
+   },
+   "correctGoodput": {
+    "n": 5,
+    "median": 3.04,
+    "min": 3.04,
+    "max": 3.04
+   },
+   "doneExactInterval": {
+    "n": 5,
+    "median": 45,
+    "min": 45,
+    "max": 46
+   },
+   "doneWindowBased": {
+    "n": 5,
+    "median": 41,
+    "min": 41,
+    "max": 42
+   },
+   "peakBacklog1s": {
+    "n": 5,
+    "median": 143,
+    "min": 142,
+    "max": 143
+   },
+   "faultEraClearedSeconds": {
+    "n": 5,
+    "median": 1.6,
+    "min": 1.5,
+    "max": 1.7
+   },
+   "latencyRestoredSeconds": {
+    "n": 5,
+    "median": 2,
+    "min": 1,
+    "max": 2
+   },
+   "rateRestoredSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "windowRecoverySeconds": {
+    "n": 5,
+    "median": 119.7,
+    "min": 119.7,
+    "max": 119.8
+   },
+   "failedRequests": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "clientOutageSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "faultDurationSeconds": {
+    "n": 5,
+    "median": 60.13,
+    "min": 60.13,
+    "max": 60.14
+   },
+   "longestFaultEraSeconds": {
+    "n": 5,
+    "median": 47.2,
+    "min": 47.2,
+    "max": 47.5
+   },
+   "cpuCores": {
+    "n": 5,
+    "median": 0.274,
+    "min": 0.2596,
+    "max": 0.2761
+   },
+   "memoryMiB": {
+    "n": 5,
+    "median": 1101.2,
+    "min": 1083.8,
+    "max": 1110.8
+   },
+   "sutCpuCores": {
+    "n": 5,
+    "median": 0.251,
+    "min": 0.24270000000000003,
+    "max": 0.2555
+   },
+   "sutMemoryMiB": {
+    "n": 5,
+    "median": 448.2,
+    "min": 447,
+    "max": 450.5
+   },
+   "appCpuCores": {
+    "n": 5,
+    "median": 0.09,
+    "min": 0.0878,
+    "max": 0.0979
+   },
+   "appMemoryMiB": {
+    "n": 5,
+    "median": 74.8,
+    "min": 73.4,
+    "max": 76.5
+   },
+   "brokerMemoryMiB": {
+    "n": 5,
+    "median": 269.5,
+    "min": 269.2,
+    "max": 270.6
+   },
+   "brokerCpuCores": {
+    "n": 5,
+    "median": 0.026,
+    "min": 0.0261,
+    "max": 0.0274
+   },
+   "postgresCpuCores": {
+    "n": 5,
+    "median": 0.077,
+    "min": 0.0755,
+    "max": 0.0793
+   }
+  },
+  "F-OLDEST-DATABASE-R4|Kafka": {
+   "runs": 5,
+   "statuses": {
+    "CENSORED": 1,
+    "QUALIFIED": 4
+   },
+   "safetyFailures": 0,
+   "medianMs": {
+    "n": 5,
+    "median": 150,
+    "min": 149,
+    "max": 151
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 28125.8,
+    "min": 27718.2,
+    "max": 28670.3
+   },
+   "correctGoodput": {
+    "n": 5,
+    "median": 3.04,
+    "min": 3.04,
+    "max": 3.04
+   },
+   "doneExactInterval": {
+    "n": 5,
+    "median": 20,
+    "min": 18,
+    "max": 21
+   },
+   "doneWindowBased": {
+    "n": 5,
+    "median": 17,
+    "min": 16,
+    "max": 19
+   },
+   "peakBacklog1s": {
+    "n": 5,
+    "median": 167,
+    "min": 165,
+    "max": 168
+   },
+   "faultEraClearedSeconds": {
+    "n": 5,
+    "median": 1.6,
+    "min": 1.5,
+    "max": 1.7
+   },
+   "latencyRestoredSeconds": {
+    "n": 5,
+    "median": 2,
+    "min": 1,
+    "max": 2
+   },
+   "rateRestoredSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "windowRecoverySeconds": {
+    "n": 4,
+    "median": 119.7,
+    "min": 119.7,
+    "max": 119.7
+   },
+   "failedRequests": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "clientOutageSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "faultDurationSeconds": {
+    "n": 5,
+    "median": 60.13,
+    "min": 60.1,
+    "max": 60.14
+   },
+   "longestFaultEraSeconds": {
+    "n": 5,
+    "median": 54.6,
+    "min": 54.5,
+    "max": 55
+   },
+   "cpuCores": {
+    "n": 5,
+    "median": 0.273,
+    "min": 0.2649,
+    "max": 0.2754
+   },
+   "memoryMiB": {
+    "n": 5,
+    "median": 1099,
+    "min": 1097.2,
+    "max": 1121.1
+   },
+   "sutCpuCores": {
+    "n": 5,
+    "median": 0.251,
+    "min": 0.2455,
+    "max": 0.25489999999999996
+   },
+   "sutMemoryMiB": {
+    "n": 5,
+    "median": 448.1,
+    "min": 446.29999999999995,
+    "max": 454.3
+   },
+   "appCpuCores": {
+    "n": 5,
+    "median": 0.09,
+    "min": 0.0887,
+    "max": 0.0945
+   },
+   "appMemoryMiB": {
+    "n": 5,
+    "median": 74.5,
+    "min": 73,
+    "max": 77.3
+   },
+   "brokerMemoryMiB": {
+    "n": 5,
+    "median": 269.8,
+    "min": 269.3,
+    "max": 270.6
+   },
+   "brokerCpuCores": {
+    "n": 5,
+    "median": 0.026,
+    "min": 0.0248,
+    "max": 0.0267
+   },
+   "postgresCpuCores": {
+    "n": 5,
+    "median": 0.077,
+    "min": 0.0748,
+    "max": 0.0788
+   }
+  },
+  "F-PERSTEP-DATABASE-R4|Kafka": {
+   "runs": 5,
+   "statuses": {
+    "QUALIFIED": 5
+   },
+   "safetyFailures": 0,
+   "medianMs": {
+    "n": 5,
+    "median": 150,
+    "min": 149,
+    "max": 151
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 27439.9,
+    "min": 27382.1,
+    "max": 27789.3
+   },
+   "correctGoodput": {
+    "n": 5,
+    "median": 3.04,
+    "min": 3.04,
+    "max": 3.04
+   },
+   "doneExactInterval": {
+    "n": 5,
+    "median": 34,
+    "min": 34,
+    "max": 37
+   },
+   "doneWindowBased": {
+    "n": 5,
+    "median": 31,
+    "min": 31,
+    "max": 32
+   },
+   "peakBacklog1s": {
+    "n": 5,
+    "median": 153,
+    "min": 153,
+    "max": 153
+   },
+   "faultEraClearedSeconds": {
+    "n": 5,
+    "median": 4.5,
+    "min": 4.4,
+    "max": 4.5
+   },
+   "latencyRestoredSeconds": {
+    "n": 5,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "rateRestoredSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "windowRecoverySeconds": {
+    "n": 5,
+    "median": 119.7,
+    "min": 119.5,
+    "max": 119.7
+   },
+   "failedRequests": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "clientOutageSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "faultDurationSeconds": {
+    "n": 5,
+    "median": 60.13,
+    "min": 60.13,
+    "max": 60.14
+   },
+   "longestFaultEraSeconds": {
+    "n": 5,
+    "median": 50.5,
+    "min": 50.2,
+    "max": 50.8
+   },
+   "cpuCores": {
+    "n": 5,
+    "median": 0.27,
+    "min": 0.2627,
+    "max": 0.2822
+   },
+   "memoryMiB": {
+    "n": 5,
+    "median": 1094.5,
+    "min": 1084.5,
+    "max": 1118.1
+   },
+   "sutCpuCores": {
+    "n": 5,
+    "median": 0.251,
+    "min": 0.24400000000000002,
+    "max": 0.2567
+   },
+   "sutMemoryMiB": {
+    "n": 5,
+    "median": 447.6,
+    "min": 445.70000000000005,
+    "max": 449.9
+   },
+   "appCpuCores": {
+    "n": 5,
+    "median": 0.092,
+    "min": 0.0864,
+    "max": 0.0975
+   },
+   "appMemoryMiB": {
+    "n": 5,
+    "median": 75.1,
+    "min": 74.6,
+    "max": 77.7
+   },
+   "brokerMemoryMiB": {
+    "n": 5,
+    "median": 270.1,
+    "min": 269.6,
+    "max": 270.5
+   },
+   "brokerCpuCores": {
+    "n": 5,
+    "median": 0.027,
+    "min": 0.0253,
+    "max": 0.0283
+   },
+   "postgresCpuCores": {
+    "n": 5,
+    "median": 0.077,
+    "min": 0.075,
+    "max": 0.0788
+   }
+  },
+  "G-PROVIDER500-NOFAULT-R4|Kafka": {
+   "runs": 5,
+   "statuses": {
+    "QUALIFIED": 5
+   },
+   "safetyFailures": 0,
+   "medianMs": {
+    "n": 5,
+    "median": 3658,
+    "min": 3350,
+    "max": 4046.5
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 6363.3,
+    "min": 5284,
+    "max": 7192
+   },
+   "correctGoodput": {
+    "n": 5,
+    "median": 2.975,
+    "min": 2.958,
+    "max": 2.983
+   },
+   "cpuCores": {
+    "n": 5,
+    "median": 0.246,
+    "min": 0.2221,
+    "max": 0.2482
+   },
+   "memoryMiB": {
+    "n": 5,
+    "median": 1104.6,
+    "min": 1089.7,
+    "max": 1521.4
+   },
+   "sutCpuCores": {
+    "n": 5,
+    "median": 0.22,
+    "min": 0.2057,
+    "max": 0.2263
+   },
+   "sutMemoryMiB": {
+    "n": 5,
+    "median": 435.1,
+    "min": 432.2,
+    "max": 610.9
+   },
+   "appCpuCores": {
+    "n": 5,
+    "median": 0.08,
+    "min": 0.0721,
+    "max": 0.0854
+   },
+   "appMemoryMiB": {
+    "n": 5,
+    "median": 68.4,
+    "min": 65.8,
+    "max": 70.8
+   },
+   "brokerMemoryMiB": {
+    "n": 5,
+    "median": 268.7,
+    "min": 267.9,
+    "max": 401.9
+   },
+   "brokerCpuCores": {
+    "n": 5,
+    "median": 0.021,
+    "min": 0.0197,
+    "max": 0.0218
+   },
+   "postgresCpuCores": {
+    "n": 5,
+    "median": 0.068,
+    "min": 0.0653,
+    "max": 0.0732
+   }
+  },
+  "G-PROVIDER500-NOFAULT-R4|REST": {
+   "runs": 5,
+   "statuses": {
+    "QUALIFIED": 5
+   },
+   "safetyFailures": 0,
+   "medianMs": {
+    "n": 5,
+    "median": 472,
+    "min": 461,
+    "max": 494
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 1046.2,
+    "min": 1018.8,
+    "max": 1091.8
+   },
+   "correctGoodput": {
+    "n": 5,
+    "median": 3.038,
+    "min": 3.038,
+    "max": 3.038
+   },
+   "cpuCores": {
+    "n": 5,
+    "median": 0.16,
+    "min": 0.1532,
+    "max": 0.1724
+   },
+   "memoryMiB": {
+    "n": 5,
+    "median": 814.1,
+    "min": 801.5,
+    "max": 824.4
+   },
+   "sutCpuCores": {
+    "n": 5,
+    "median": 0.134,
+    "min": 0.1328,
+    "max": 0.15249999999999997
+   },
+   "sutMemoryMiB": {
+    "n": 5,
+    "median": 151.9,
+    "min": 150.5,
+    "max": 158.3
+   },
+   "appCpuCores": {
+    "n": 5,
+    "median": 0.044,
+    "min": 0.0421,
+    "max": 0.0502
+   },
+   "appMemoryMiB": {
+    "n": 5,
+    "median": 62.9,
+    "min": 61.6,
+    "max": 65.2
+   },
+   "postgresCpuCores": {
+    "n": 5,
+    "median": 0.054,
+    "min": 0.0522,
+    "max": 0.0574
+   }
+  },
+  "G-PROVIDER500-OLDEST-NOFAULT-R4|Kafka": {
+   "runs": 5,
+   "statuses": {
+    "QUALIFIED": 5
+   },
+   "safetyFailures": 0,
+   "medianMs": {
+    "n": 5,
+    "median": 1323,
+    "min": 1235,
+    "max": 1397
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 2753.6,
+    "min": 2622.2,
+    "max": 3237.8
+   },
+   "correctGoodput": {
+    "n": 5,
+    "median": 3.021,
+    "min": 3.013,
+    "max": 3.033
+   },
+   "cpuCores": {
+    "n": 5,
+    "median": 0.262,
+    "min": 0.2503,
+    "max": 0.2686
+   },
+   "memoryMiB": {
+    "n": 5,
+    "median": 1115,
+    "min": 1099.8,
+    "max": 1536.6
+   },
+   "sutCpuCores": {
+    "n": 5,
+    "median": 0.244,
+    "min": 0.2312,
+    "max": 0.24989999999999998
+   },
+   "sutMemoryMiB": {
+    "n": 5,
+    "median": 434,
+    "min": 431.5,
+    "max": 611
+   },
+   "appCpuCores": {
+    "n": 5,
+    "median": 0.095,
+    "min": 0.0815,
+    "max": 0.1005
+   },
+   "appMemoryMiB": {
+    "n": 5,
+    "median": 70,
+    "min": 69.7,
+    "max": 74.4
+   },
+   "brokerMemoryMiB": {
+    "n": 5,
+    "median": 268.3,
+    "min": 267.9,
+    "max": 402.6
+   },
+   "brokerCpuCores": {
+    "n": 5,
+    "median": 0.028,
+    "min": 0.025,
+    "max": 0.029
+   },
+   "postgresCpuCores": {
+    "n": 5,
+    "median": 0.075,
+    "min": 0.0667,
+    "max": 0.0761
+   }
+  },
+  "H-REBALANCE10-APPKILL-R4|Kafka": {
+   "runs": 5,
+   "statuses": {
+    "QUALIFIED": 5
+   },
+   "safetyFailures": 0,
+   "medianMs": {
+    "n": 5,
+    "median": 146,
+    "min": 146,
+    "max": 147
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 172,
+    "min": 171,
+    "max": 176
+   },
+   "correctGoodput": {
+    "n": 5,
+    "median": 2.827,
+    "min": 2.825,
+    "max": 2.827
+   },
+   "doneExactInterval": {
+    "n": 5,
+    "median": 1,
+    "min": 0,
+    "max": 1
+   },
+   "doneWindowBased": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "peakBacklog1s": {
+    "n": 5,
+    "median": 1,
+    "min": 1,
+    "max": 1
+   },
+   "faultEraClearedSeconds": {
+    "n": 5,
+    "median": 0.1,
+    "min": 0,
+    "max": 0.2
+   },
+   "latencyRestoredSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "rateRestoredSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "windowRecoverySeconds": {
+    "n": 5,
+    "median": 108,
+    "min": 107.9,
+    "max": 108
+   },
+   "failedRequests": {
+    "n": 5,
+    "median": 167,
+    "min": 167,
+    "max": 168
+   },
+   "clientOutageSeconds": {
+    "n": 5,
+    "median": 41.5,
+    "min": 41.5,
+    "max": 41.8
+   },
+   "faultDurationSeconds": {
+    "n": 5,
+    "median": 41.71,
+    "min": 41.7,
+    "max": 41.76
+   },
+   "longestFaultEraSeconds": {
+    "n": 5,
+    "median": 42,
+    "min": 41.9,
+    "max": 42.1
+   },
+   "cpuCores": {
+    "n": 5,
+    "median": 0.258,
+    "min": 0.2502,
+    "max": 0.2617
+   },
+   "memoryMiB": {
+    "n": 5,
+    "median": 1091.9,
+    "min": 1075.6,
+    "max": 1113.6
+   },
+   "sutCpuCores": {
+    "n": 5,
+    "median": 0.237,
+    "min": 0.2331,
+    "max": 0.24060000000000004
+   },
+   "sutMemoryMiB": {
+    "n": 5,
+    "median": 436.9,
+    "min": 435.1,
+    "max": 438.2
+   },
+   "appCpuCores": {
+    "n": 5,
+    "median": 0.089,
+    "min": 0.0865,
+    "max": 0.0908
+   },
+   "appMemoryMiB": {
+    "n": 5,
+    "median": 64.5,
+    "min": 63.9,
+    "max": 65.6
+   },
+   "brokerMemoryMiB": {
+    "n": 5,
+    "median": 271.7,
+    "min": 270.4,
+    "max": 272
+   },
+   "brokerCpuCores": {
+    "n": 5,
+    "median": 0.028,
+    "min": 0.0266,
+    "max": 0.0283
+   },
+   "postgresCpuCores": {
+    "n": 5,
+    "median": 0.068,
+    "min": 0.0667,
+    "max": 0.0722
+   }
+  },
+  "H-REBALANCE60-APPKILL-R4|Kafka": {
+   "runs": 5,
+   "statuses": {
+    "QUALIFIED": 4,
+    "INVALID": 1
+   },
+   "safetyFailures": 0,
+   "medianMs": {
+    "n": 5,
+    "median": 147,
+    "min": 145,
+    "max": 148
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 173,
+    "min": 172,
+    "max": 194
+   },
+   "correctGoodput": {
+    "n": 5,
+    "median": 2.573,
+    "min": 2.573,
+    "max": 2.573
+   },
+   "doneExactInterval": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 1
+   },
+   "doneWindowBased": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "peakBacklog1s": {
+    "n": 5,
+    "median": 1,
+    "min": 1,
+    "max": 1
+   },
+   "faultEraClearedSeconds": {
+    "n": 5,
+    "median": 0.1,
+    "min": 0,
+    "max": 0.2
+   },
+   "latencyRestoredSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "rateRestoredSeconds": {
+    "n": 5,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "windowRecoverySeconds": {
+    "n": 5,
+    "median": 118,
+    "min": 117.8,
+    "max": 178
+   },
+   "failedRequests": {
+    "n": 5,
+    "median": 367,
+    "min": 367,
+    "max": 367
+   },
+   "clientOutageSeconds": {
+    "n": 5,
+    "median": 91.5,
+    "min": 91.5,
+    "max": 91.5
+   },
+   "faultDurationSeconds": {
+    "n": 5,
+    "median": 91.72,
+    "min": 91.64,
+    "max": 91.81
+   },
+   "longestFaultEraSeconds": {
+    "n": 5,
+    "median": 92,
+    "min": 92,
+    "max": 92.2
+   },
+   "cpuCores": {
+    "n": 5,
+    "median": 0.244,
+    "min": 0.2416,
+    "max": 0.257
+   },
+   "memoryMiB": {
+    "n": 5,
+    "median": 1086.2,
+    "min": 1068.8,
+    "max": 1101
+   },
+   "sutCpuCores": {
+    "n": 5,
+    "median": 0.224,
+    "min": 0.2203,
+    "max": 0.23210000000000003
+   },
+   "sutMemoryMiB": {
+    "n": 5,
+    "median": 432.8,
+    "min": 429.5,
+    "max": 434.29999999999995
+   },
+   "appCpuCores": {
+    "n": 5,
+    "median": 0.082,
+    "min": 0.081,
+    "max": 0.0863
+   },
+   "appMemoryMiB": {
+    "n": 5,
+    "median": 60.7,
+    "min": 60.1,
+    "max": 62.3
+   },
+   "brokerMemoryMiB": {
+    "n": 5,
+    "median": 271.5,
+    "min": 270.4,
+    "max": 271.9
+   },
+   "brokerCpuCores": {
+    "n": 5,
+    "median": 0.027,
+    "min": 0.0249,
+    "max": 0.0275
+   },
+   "postgresCpuCores": {
+    "n": 5,
+    "median": 0.061,
+    "min": 0.0607,
+    "max": 0.0622
+   }
+  }
+ },
+ "ladder": [],
+ "pgRestartHang": {
+  "REST": 0,
+  "Kafka": 0,
+  "runsREST": 0,
+  "runsKafka": 0,
+  "hangRuns": [],
+  "fisherTwoSidedP": 1
+ },
+ "brokerStuck": {
+  "runs": 0,
+  "withStuckTransfer": 0,
+  "stuckPerRun": [],
+  "stuckRuns": []
+ },
+ "drift": [
+  {
+   "cell": "G-PROVIDER500-NOFAULT-R4|Kafka",
+   "metric": "medianMs",
+   "n": 5,
+   "spearmanVsStartTime": 0.9
+  },
+  {
+   "cell": "G-PROVIDER500-NOFAULT-R4|REST",
+   "metric": "medianMs",
+   "n": 5,
+   "spearmanVsStartTime": 0.8
+  },
+  {
+   "cell": "G-PROVIDER500-OLDEST-NOFAULT-R4|Kafka",
+   "metric": "medianMs",
+   "n": 5,
+   "spearmanVsStartTime": 0.6
+  }
+ ],
+ "battery": [],
+ "runs": [
+  {
+   "runId": "CAMP-F-DEFAULT-DATABASE-R4-K-01",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-DEFAULT-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 1,
+   "sequence": 19,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T02:14:17.696Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 150,
+   "p95Ms": 29139.9,
+   "p99Ms": 50043.6,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T02:18:17.826Z",
+    "clearedAt": "2026-12-19T02:19:17.950Z",
+    "durationSeconds": 60.12,
+    "doneExactInterval": 19,
+    "doneWindowBased": 17,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 183,
+    "arrivedInFaultDoneAfter": 165,
+    "peakBacklog1s": 167,
+    "longestFaultEraSeconds": 57.2,
+    "faultEraClearedSeconds": 1.9,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 66,
+     "validated": 62,
+     "prepared": 25,
+     "providerDone": 12,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2709,
+    "memoryMiB": 1111.2,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0904,
+      "memoryMiB": 72.6
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0149,
+      "memoryMiB": 22.3
+     },
+     "postgres": {
+      "cpuCores": 0.0733,
+      "memoryMiB": 47.6
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0334,
+      "memoryMiB": 12.6
+     },
+     "adapter-service": {
+      "cpuCores": 0.0126,
+      "memoryMiB": 496.8
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0101,
+      "memoryMiB": 24.2
+     },
+     "prometheus": {
+      "cpuCores": 0.0036,
+      "memoryMiB": 42
+     },
+     "grafana": {
+      "cpuCores": 0.0057,
+      "memoryMiB": 122.1
+     },
+     "redpanda": {
+      "cpuCores": 0.0269,
+      "memoryMiB": 271
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-DEFAULT-DATABASE-R4-K-02",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-DEFAULT-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 2,
+   "sequence": 11,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T15:36:35.713Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 150,
+   "p95Ms": 30915.6,
+   "p99Ms": 51349.5,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-18T15:40:35.994Z",
+    "clearedAt": "2026-12-18T15:41:36.139Z",
+    "durationSeconds": 60.15,
+    "doneExactInterval": 14,
+    "doneWindowBased": 13,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 183,
+    "arrivedInFaultDoneAfter": 170,
+    "peakBacklog1s": 172,
+    "longestFaultEraSeconds": 56.7,
+    "faultEraClearedSeconds": 2,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": 119.6,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.6,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 76,
+     "validated": 41,
+     "prepared": 43,
+     "providerDone": 10,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2865,
+    "memoryMiB": 1103.1,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0962,
+      "memoryMiB": 72.6
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0157,
+      "memoryMiB": 22.1
+     },
+     "postgres": {
+      "cpuCores": 0.0748,
+      "memoryMiB": 47
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0359,
+      "memoryMiB": 12.3
+     },
+     "adapter-service": {
+      "cpuCores": 0.0138,
+      "memoryMiB": 494.2
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0103,
+      "memoryMiB": 21.8
+     },
+     "prometheus": {
+      "cpuCores": 0.0041,
+      "memoryMiB": 40
+     },
+     "grafana": {
+      "cpuCores": 0.0067,
+      "memoryMiB": 121.3
+     },
+     "redpanda": {
+      "cpuCores": 0.029,
+      "memoryMiB": 271.8
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-DEFAULT-DATABASE-R4-K-03",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-DEFAULT-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 3,
+   "sequence": 5,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T14:04:23.190Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 149,
+   "p95Ms": 29250.4,
+   "p99Ms": 50808.7,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-18T14:08:23.322Z",
+    "clearedAt": "2026-12-18T14:09:23.454Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 16,
+    "doneWindowBased": 16,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 183,
+    "arrivedInFaultDoneAfter": 168,
+    "peakBacklog1s": 168,
+    "longestFaultEraSeconds": 57,
+    "faultEraClearedSeconds": 1.9,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 59,
+     "validated": 62,
+     "prepared": 34,
+     "providerDone": 13,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2751,
+    "memoryMiB": 1093.2,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0905,
+      "memoryMiB": 72.1
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0158,
+      "memoryMiB": 25.8
+     },
+     "postgres": {
+      "cpuCores": 0.0734,
+      "memoryMiB": 47.5
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0341,
+      "memoryMiB": 13
+     },
+     "adapter-service": {
+      "cpuCores": 0.0133,
+      "memoryMiB": 487.5
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0109,
+      "memoryMiB": 21.4
+     },
+     "prometheus": {
+      "cpuCores": 0.0038,
+      "memoryMiB": 37
+     },
+     "grafana": {
+      "cpuCores": 0.006,
+      "memoryMiB": 118.4
+     },
+     "redpanda": {
+      "cpuCores": 0.0273,
+      "memoryMiB": 270.5
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-DEFAULT-DATABASE-R4-K-04",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-DEFAULT-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 4,
+   "sequence": 38,
+   "status": "CENSORED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T06:12:30.837Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 151,
+   "p95Ms": 30566.6,
+   "p99Ms": 50398,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T06:16:30.974Z",
+    "clearedAt": "2026-12-19T06:17:31.115Z",
+    "durationSeconds": 60.14,
+    "doneExactInterval": 14,
+    "doneWindowBased": 14,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 171,
+    "peakBacklog1s": 170,
+    "longestFaultEraSeconds": 58.5,
+    "faultEraClearedSeconds": 2.5,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": null,
+    "windowRecoveryCensored": true,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 80,
+     "validated": 35,
+     "prepared": 37,
+     "providerDone": 19,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2736,
+    "memoryMiB": 1114.3,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0968,
+      "memoryMiB": 72
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0123,
+      "memoryMiB": 22.1
+     },
+     "postgres": {
+      "cpuCores": 0.0752,
+      "memoryMiB": 47.5
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0348,
+      "memoryMiB": 13.5
+     },
+     "adapter-service": {
+      "cpuCores": 0.0095,
+      "memoryMiB": 510.6
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0069,
+      "memoryMiB": 22.8
+     },
+     "prometheus": {
+      "cpuCores": 0.0041,
+      "memoryMiB": 38.8
+     },
+     "grafana": {
+      "cpuCores": 0.0057,
+      "memoryMiB": 116.1
+     },
+     "redpanda": {
+      "cpuCores": 0.0283,
+      "memoryMiB": 270.9
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-DEFAULT-DATABASE-R4-K-05",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-DEFAULT-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 5,
+   "sequence": 26,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T03:43:54.908Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 150,
+   "p95Ms": 30052.2,
+   "p99Ms": 51405.8,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T03:47:55.030Z",
+    "clearedAt": "2026-12-19T03:48:55.158Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 17,
+    "doneWindowBased": 11,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 183,
+    "arrivedInFaultDoneAfter": 167,
+    "peakBacklog1s": 173,
+    "longestFaultEraSeconds": 58.2,
+    "faultEraClearedSeconds": 1.9,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": 119.8,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.8,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 69,
+     "validated": 49,
+     "prepared": 39,
+     "providerDone": 10,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2709,
+    "memoryMiB": 1102.1,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0905,
+      "memoryMiB": 73.6
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0157,
+      "memoryMiB": 22.7
+     },
+     "postgres": {
+      "cpuCores": 0.0718,
+      "memoryMiB": 47.5
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0335,
+      "memoryMiB": 11.4
+     },
+     "adapter-service": {
+      "cpuCores": 0.0135,
+      "memoryMiB": 503.1
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0108,
+      "memoryMiB": 22
+     },
+     "prometheus": {
+      "cpuCores": 0.0034,
+      "memoryMiB": 34.1
+     },
+     "grafana": {
+      "cpuCores": 0.0048,
+      "memoryMiB": 116
+     },
+     "redpanda": {
+      "cpuCores": 0.0269,
+      "memoryMiB": 271.7
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-DEFAULT-DATABASE-R4-R-01",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-DEFAULT-DATABASE-R4",
+   "arch": "REST",
+   "rep": 1,
+   "sequence": 16,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T01:28:10.328Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 54,
+   "p95Ms": 19175.1,
+   "p99Ms": 33199,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T01:32:10.451Z",
+    "clearedAt": "2026-12-19T01:33:10.576Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 73,
+    "doneWindowBased": 72,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 183,
+    "arrivedInFaultDoneAfter": 110,
+    "peakBacklog1s": 111,
+    "longestFaultEraSeconds": 36.8,
+    "faultEraClearedSeconds": 0.9,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 1,
+    "windowRecoverySeconds": 119.8,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.8,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 106,
+     "validated": 0,
+     "prepared": 3,
+     "providerDone": 1,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.1588,
+    "memoryMiB": 815.6,
+    "serviceMeans": {
+     "rest-async": {
+      "cpuCores": 0.0459,
+      "memoryMiB": 64.4
+     },
+     "gateway-rest-async": {
+      "cpuCores": 0.0113,
+      "memoryMiB": 20
+     },
+     "postgres": {
+      "cpuCores": 0.0559,
+      "memoryMiB": 43.8
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0215,
+      "memoryMiB": 11.4
+     },
+     "adapter-service": {
+      "cpuCores": 0.0077,
+      "memoryMiB": 493.5
+     },
+     "callback-receiver": {
+      "cpuCores": 0.005,
+      "memoryMiB": 22.6
+     },
+     "prometheus": {
+      "cpuCores": 0.0042,
+      "memoryMiB": 37.1
+     },
+     "grafana": {
+      "cpuCores": 0.0073,
+      "memoryMiB": 122.8
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-DEFAULT-DATABASE-R4-R-02",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-DEFAULT-DATABASE-R4",
+   "arch": "REST",
+   "rep": 2,
+   "sequence": 8,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T14:50:27.390Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 54,
+   "p95Ms": 19240.2,
+   "p99Ms": 33298.9,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-18T14:54:27.577Z",
+    "clearedAt": "2026-12-18T14:55:27.731Z",
+    "durationSeconds": 60.15,
+    "doneExactInterval": 73,
+    "doneWindowBased": 73,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 111,
+    "peakBacklog1s": 111,
+    "longestFaultEraSeconds": 36.6,
+    "faultEraClearedSeconds": 1,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 1,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 107,
+     "validated": 0,
+     "prepared": 4,
+     "providerDone": 0,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 293,
+    "cpuCores": 0.1649,
+    "memoryMiB": 804.8,
+    "serviceMeans": {
+     "rest-async": {
+      "cpuCores": 0.0523,
+      "memoryMiB": 61.5
+     },
+     "gateway-rest-async": {
+      "cpuCores": 0.0102,
+      "memoryMiB": 21.4
+     },
+     "postgres": {
+      "cpuCores": 0.0603,
+      "memoryMiB": 44.1
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0238,
+      "memoryMiB": 11.4
+     },
+     "adapter-service": {
+      "cpuCores": 0.0043,
+      "memoryMiB": 490
+     },
+     "callback-receiver": {
+      "cpuCores": 0.002,
+      "memoryMiB": 22.4
+     },
+     "prometheus": {
+      "cpuCores": 0.0049,
+      "memoryMiB": 36.2
+     },
+     "grafana": {
+      "cpuCores": 0.0071,
+      "memoryMiB": 117.8
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-DEFAULT-DATABASE-R4-R-03",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-DEFAULT-DATABASE-R4",
+   "arch": "REST",
+   "rep": 3,
+   "sequence": 7,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T14:35:07.218Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 54,
+   "p95Ms": 19182,
+   "p99Ms": 33259.2,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-18T14:39:07.384Z",
+    "clearedAt": "2026-12-18T14:40:07.514Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 74,
+    "doneWindowBased": 73,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 110,
+    "peakBacklog1s": 111,
+    "longestFaultEraSeconds": 36.5,
+    "faultEraClearedSeconds": 1,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 1,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 106,
+     "validated": 0,
+     "prepared": 4,
+     "providerDone": 0,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.1699,
+    "memoryMiB": 811.5,
+    "serviceMeans": {
+     "rest-async": {
+      "cpuCores": 0.0492,
+      "memoryMiB": 63
+     },
+     "gateway-rest-async": {
+      "cpuCores": 0.0134,
+      "memoryMiB": 21.9
+     },
+     "postgres": {
+      "cpuCores": 0.0585,
+      "memoryMiB": 43.9
+     },
+     "toxiproxy": {
+      "cpuCores": 0.023,
+      "memoryMiB": 11.6
+     },
+     "adapter-service": {
+      "cpuCores": 0.0086,
+      "memoryMiB": 488.9
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0056,
+      "memoryMiB": 22.4
+     },
+     "prometheus": {
+      "cpuCores": 0.0045,
+      "memoryMiB": 38.3
+     },
+     "grafana": {
+      "cpuCores": 0.0071,
+      "memoryMiB": 121.5
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-DEFAULT-DATABASE-R4-R-04",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-DEFAULT-DATABASE-R4",
+   "arch": "REST",
+   "rep": 4,
+   "sequence": 40,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T06:43:14.681Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 55,
+   "p95Ms": 19235.2,
+   "p99Ms": 33253.7,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T06:47:14.839Z",
+    "clearedAt": "2026-12-19T06:48:14.972Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 72,
+    "doneWindowBased": 72,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 112,
+    "peakBacklog1s": 111,
+    "longestFaultEraSeconds": 36.8,
+    "faultEraClearedSeconds": 1,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 11,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 108,
+     "validated": 0,
+     "prepared": 3,
+     "providerDone": 1,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 293,
+    "cpuCores": 0.1748,
+    "memoryMiB": 826.5,
+    "serviceMeans": {
+     "rest-async": {
+      "cpuCores": 0.0516,
+      "memoryMiB": 62.8
+     },
+     "gateway-rest-async": {
+      "cpuCores": 0.0102,
+      "memoryMiB": 20
+     },
+     "postgres": {
+      "cpuCores": 0.0599,
+      "memoryMiB": 44.1
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0231,
+      "memoryMiB": 13.1
+     },
+     "adapter-service": {
+      "cpuCores": 0.0104,
+      "memoryMiB": 515.6
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0074,
+      "memoryMiB": 21.1
+     },
+     "prometheus": {
+      "cpuCores": 0.0049,
+      "memoryMiB": 33.9
+     },
+     "grafana": {
+      "cpuCores": 0.0073,
+      "memoryMiB": 115.9
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-DEFAULT-DATABASE-R4-R-05",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-DEFAULT-DATABASE-R4",
+   "arch": "REST",
+   "rep": 5,
+   "sequence": 28,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T04:14:37.742Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 53,
+   "p95Ms": 19317.5,
+   "p99Ms": 33243.1,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T04:18:37.902Z",
+    "clearedAt": "2026-12-19T04:19:38.027Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 73,
+    "doneWindowBased": 73,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 111,
+    "peakBacklog1s": 111,
+    "longestFaultEraSeconds": 36.7,
+    "faultEraClearedSeconds": 1,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 107,
+     "validated": 0,
+     "prepared": 3,
+     "providerDone": 1,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.1504,
+    "memoryMiB": 821.1,
+    "serviceMeans": {
+     "rest-async": {
+      "cpuCores": 0.0434,
+      "memoryMiB": 64.5
+     },
+     "gateway-rest-async": {
+      "cpuCores": 0.0114,
+      "memoryMiB": 23
+     },
+     "postgres": {
+      "cpuCores": 0.0569,
+      "memoryMiB": 44.7
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0218,
+      "memoryMiB": 9.4
+     },
+     "adapter-service": {
+      "cpuCores": 0.0049,
+      "memoryMiB": 503.4
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0028,
+      "memoryMiB": 22.5
+     },
+     "prometheus": {
+      "cpuCores": 0.0037,
+      "memoryMiB": 36.7
+     },
+     "grafana": {
+      "cpuCores": 0.0055,
+      "memoryMiB": 116.9
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-LATER-DATABASE-R4-K-01",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-LATER-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 1,
+   "sequence": 18,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T01:58:55.065Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 150,
+   "p95Ms": 25092.8,
+   "p99Ms": 42391.5,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T02:02:55.188Z",
+    "clearedAt": "2026-12-19T02:03:55.315Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 46,
+    "doneWindowBased": 41,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 183,
+    "arrivedInFaultDoneAfter": 138,
+    "peakBacklog1s": 143,
+    "longestFaultEraSeconds": 47.5,
+    "faultEraClearedSeconds": 1.6,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": 119.8,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.8,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 127,
+     "validated": 7,
+     "prepared": 4,
+     "providerDone": 0,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2744,
+    "memoryMiB": 1101.2,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0878,
+      "memoryMiB": 76.5
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0161,
+      "memoryMiB": 21.7
+     },
+     "postgres": {
+      "cpuCores": 0.0755,
+      "memoryMiB": 48.2
+     },
+     "toxiproxy": {
+      "cpuCores": 0.034,
+      "memoryMiB": 11.3
+     },
+     "adapter-service": {
+      "cpuCores": 0.0138,
+      "memoryMiB": 497.7
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0111,
+      "memoryMiB": 21.4
+     },
+     "prometheus": {
+      "cpuCores": 0.0036,
+      "memoryMiB": 33.8
+     },
+     "grafana": {
+      "cpuCores": 0.0063,
+      "memoryMiB": 120
+     },
+     "redpanda": {
+      "cpuCores": 0.0262,
+      "memoryMiB": 270.6
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-LATER-DATABASE-R4-K-02",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-LATER-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 2,
+   "sequence": 10,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T15:21:12.850Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 150,
+   "p95Ms": 24715.5,
+   "p99Ms": 42930,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-18T15:25:12.987Z",
+    "clearedAt": "2026-12-18T15:26:13.115Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 45,
+    "doneWindowBased": 42,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 140,
+    "peakBacklog1s": 142,
+    "longestFaultEraSeconds": 47.5,
+    "faultEraClearedSeconds": 1.7,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 89.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 123,
+     "validated": 12,
+     "prepared": 4,
+     "providerDone": 1,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2745,
+    "memoryMiB": 1090.2,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0979,
+      "memoryMiB": 73.4
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0113,
+      "memoryMiB": 21.1
+     },
+     "postgres": {
+      "cpuCores": 0.0774,
+      "memoryMiB": 47.6
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0364,
+      "memoryMiB": 11.5
+     },
+     "adapter-service": {
+      "cpuCores": 0.0086,
+      "memoryMiB": 492.2
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0055,
+      "memoryMiB": 23.9
+     },
+     "prometheus": {
+      "cpuCores": 0.0038,
+      "memoryMiB": 32.3
+     },
+     "grafana": {
+      "cpuCores": 0.0067,
+      "memoryMiB": 118.7
+     },
+     "redpanda": {
+      "cpuCores": 0.0269,
+      "memoryMiB": 269.5
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-LATER-DATABASE-R4-K-03",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-LATER-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 3,
+   "sequence": 4,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T13:49:00.974Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 149,
+   "p95Ms": 25158.8,
+   "p99Ms": 42676.6,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-18T13:53:01.115Z",
+    "clearedAt": "2026-12-18T13:54:01.249Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 46,
+    "doneWindowBased": 41,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 139,
+    "peakBacklog1s": 143,
+    "longestFaultEraSeconds": 47.2,
+    "faultEraClearedSeconds": 1.6,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 1,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 122,
+     "validated": 11,
+     "prepared": 6,
+     "providerDone": 0,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2719,
+    "memoryMiB": 1083.8,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0902,
+      "memoryMiB": 75.5
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0139,
+      "memoryMiB": 21.1
+     },
+     "postgres": {
+      "cpuCores": 0.0759,
+      "memoryMiB": 47.7
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0349,
+      "memoryMiB": 12.4
+     },
+     "adapter-service": {
+      "cpuCores": 0.012,
+      "memoryMiB": 486.3
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0089,
+      "memoryMiB": 24.4
+     },
+     "prometheus": {
+      "cpuCores": 0.0035,
+      "memoryMiB": 36.1
+     },
+     "grafana": {
+      "cpuCores": 0.0061,
+      "memoryMiB": 110.9
+     },
+     "redpanda": {
+      "cpuCores": 0.0265,
+      "memoryMiB": 269.4
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-LATER-DATABASE-R4-K-04",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-LATER-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 4,
+   "sequence": 37,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T05:57:07.362Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 152,
+   "p95Ms": 25238.1,
+   "p99Ms": 42851.9,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T06:01:07.490Z",
+    "clearedAt": "2026-12-19T06:02:07.631Z",
+    "durationSeconds": 60.14,
+    "doneExactInterval": 45,
+    "doneWindowBased": 42,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 140,
+    "peakBacklog1s": 142,
+    "longestFaultEraSeconds": 47.2,
+    "faultEraClearedSeconds": 1.5,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 1,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 125,
+     "validated": 9,
+     "prepared": 6,
+     "providerDone": 0,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2761,
+    "memoryMiB": 1108.5,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0952,
+      "memoryMiB": 73.7
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0111,
+      "memoryMiB": 21.5
+     },
+     "postgres": {
+      "cpuCores": 0.0793,
+      "memoryMiB": 47.3
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0365,
+      "memoryMiB": 11.9
+     },
+     "adapter-service": {
+      "cpuCores": 0.0093,
+      "memoryMiB": 508.4
+     },
+     "callback-receiver": {
+      "cpuCores": 0.006,
+      "memoryMiB": 23.5
+     },
+     "prometheus": {
+      "cpuCores": 0.0041,
+      "memoryMiB": 34
+     },
+     "grafana": {
+      "cpuCores": 0.0072,
+      "memoryMiB": 119
+     },
+     "redpanda": {
+      "cpuCores": 0.0274,
+      "memoryMiB": 269.2
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-LATER-DATABASE-R4-K-05",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-LATER-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 5,
+   "sequence": 30,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T04:45:21.946Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 150,
+   "p95Ms": 25317.4,
+   "p99Ms": 42716.2,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T04:49:22.049Z",
+    "clearedAt": "2026-12-19T04:50:22.177Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 45,
+    "doneWindowBased": 41,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 183,
+    "arrivedInFaultDoneAfter": 139,
+    "peakBacklog1s": 143,
+    "longestFaultEraSeconds": 47.2,
+    "faultEraClearedSeconds": 1.5,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": 119.8,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.8,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 108,
+     "validated": 27,
+     "prepared": 2,
+     "providerDone": 2,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2596,
+    "memoryMiB": 1110.8,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0882,
+      "memoryMiB": 74.8
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0107,
+      "memoryMiB": 20.2
+     },
+     "postgres": {
+      "cpuCores": 0.0769,
+      "memoryMiB": 47.7
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0351,
+      "memoryMiB": 11.5
+     },
+     "adapter-service": {
+      "cpuCores": 0.0083,
+      "memoryMiB": 503.4
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0057,
+      "memoryMiB": 23.7
+     },
+     "prometheus": {
+      "cpuCores": 0.0032,
+      "memoryMiB": 36.3
+     },
+     "grafana": {
+      "cpuCores": 0.0054,
+      "memoryMiB": 122.9
+     },
+     "redpanda": {
+      "cpuCores": 0.0261,
+      "memoryMiB": 270.3
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-OLDEST-DATABASE-R4-K-01",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-OLDEST-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 1,
+   "sequence": 15,
+   "status": "CENSORED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T01:12:47.132Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 150,
+   "p95Ms": 28125.8,
+   "p99Ms": 49376.5,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T01:16:47.291Z",
+    "clearedAt": "2026-12-19T01:17:47.392Z",
+    "durationSeconds": 60.1,
+    "doneExactInterval": 21,
+    "doneWindowBased": 19,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 183,
+    "arrivedInFaultDoneAfter": 163,
+    "peakBacklog1s": 165,
+    "longestFaultEraSeconds": 54.5,
+    "faultEraClearedSeconds": 1.5,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": null,
+    "windowRecoveryCensored": true,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 65,
+     "validated": 52,
+     "prepared": 36,
+     "providerDone": 10,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2732,
+    "memoryMiB": 1097.8,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0887,
+      "memoryMiB": 73
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0157,
+      "memoryMiB": 21.5
+     },
+     "postgres": {
+      "cpuCores": 0.0767,
+      "memoryMiB": 48.5
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0342,
+      "memoryMiB": 11.5
+     },
+     "adapter-service": {
+      "cpuCores": 0.0132,
+      "memoryMiB": 493.3
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0106,
+      "memoryMiB": 22.9
+     },
+     "prometheus": {
+      "cpuCores": 0.0035,
+      "memoryMiB": 39.2
+     },
+     "grafana": {
+      "cpuCores": 0.0058,
+      "memoryMiB": 118.1
+     },
+     "redpanda": {
+      "cpuCores": 0.0248,
+      "memoryMiB": 269.8
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-OLDEST-DATABASE-R4-K-02",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-OLDEST-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 2,
+   "sequence": 12,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T15:51:59.764Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 150,
+   "p95Ms": 28501.1,
+   "p99Ms": 50333,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-18T15:55:59.935Z",
+    "clearedAt": "2026-12-18T15:57:00.070Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 20,
+    "doneWindowBased": 16,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 165,
+    "peakBacklog1s": 168,
+    "longestFaultEraSeconds": 55,
+    "faultEraClearedSeconds": 1.7,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 66,
+     "validated": 50,
+     "prepared": 37,
+     "providerDone": 12,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2655,
+    "memoryMiB": 1097.2,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0934,
+      "memoryMiB": 75.2
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0083,
+      "memoryMiB": 20.7
+     },
+     "postgres": {
+      "cpuCores": 0.0773,
+      "memoryMiB": 47.4
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0354,
+      "memoryMiB": 11.2
+     },
+     "adapter-service": {
+      "cpuCores": 0.0084,
+      "memoryMiB": 492.4
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0053,
+      "memoryMiB": 22.1
+     },
+     "prometheus": {
+      "cpuCores": 0.0039,
+      "memoryMiB": 37.3
+     },
+     "grafana": {
+      "cpuCores": 0.0068,
+      "memoryMiB": 121.2
+     },
+     "redpanda": {
+      "cpuCores": 0.0267,
+      "memoryMiB": 269.7
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-OLDEST-DATABASE-R4-K-03",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-OLDEST-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 3,
+   "sequence": 6,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T14:19:45.607Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 149,
+   "p95Ms": 28670.3,
+   "p99Ms": 49901.8,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-18T14:23:45.745Z",
+    "clearedAt": "2026-12-18T14:24:45.880Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 19,
+    "doneWindowBased": 17,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 166,
+    "peakBacklog1s": 167,
+    "longestFaultEraSeconds": 54.6,
+    "faultEraClearedSeconds": 1.6,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 70,
+     "validated": 50,
+     "prepared": 30,
+     "providerDone": 16,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2754,
+    "memoryMiB": 1099,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.09,
+      "memoryMiB": 74.5
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.016,
+      "memoryMiB": 25.9
+     },
+     "postgres": {
+      "cpuCores": 0.0751,
+      "memoryMiB": 47.6
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0342,
+      "memoryMiB": 12.5
+     },
+     "adapter-service": {
+      "cpuCores": 0.0141,
+      "memoryMiB": 488.7
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0107,
+      "memoryMiB": 21.3
+     },
+     "prometheus": {
+      "cpuCores": 0.0037,
+      "memoryMiB": 41.9
+     },
+     "grafana": {
+      "cpuCores": 0.0057,
+      "memoryMiB": 116.1
+     },
+     "redpanda": {
+      "cpuCores": 0.0259,
+      "memoryMiB": 270.5
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-OLDEST-DATABASE-R4-K-04",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-OLDEST-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 4,
+   "sequence": 39,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T06:27:53.792Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 151,
+   "p95Ms": 27749.4,
+   "p99Ms": 49228.2,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T06:31:53.919Z",
+    "clearedAt": "2026-12-19T06:32:54.055Z",
+    "durationSeconds": 60.14,
+    "doneExactInterval": 18,
+    "doneWindowBased": 17,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 167,
+    "peakBacklog1s": 167,
+    "longestFaultEraSeconds": 55,
+    "faultEraClearedSeconds": 1.6,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 1,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 74,
+     "validated": 46,
+     "prepared": 32,
+     "providerDone": 15,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2751,
+    "memoryMiB": 1121.1,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0945,
+      "memoryMiB": 77.3
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0124,
+      "memoryMiB": 22.5
+     },
+     "postgres": {
+      "cpuCores": 0.0788,
+      "memoryMiB": 49.8
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0358,
+      "memoryMiB": 11.4
+     },
+     "adapter-service": {
+      "cpuCores": 0.0106,
+      "memoryMiB": 511.8
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0073,
+      "memoryMiB": 22.7
+     },
+     "prometheus": {
+      "cpuCores": 0.0038,
+      "memoryMiB": 39.7
+     },
+     "grafana": {
+      "cpuCores": 0.0058,
+      "memoryMiB": 115.3
+     },
+     "redpanda": {
+      "cpuCores": 0.0261,
+      "memoryMiB": 270.6
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-OLDEST-DATABASE-R4-K-05",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-OLDEST-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 5,
+   "sequence": 27,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T03:59:17.257Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 149,
+   "p95Ms": 27718.2,
+   "p99Ms": 49141.1,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T04:03:17.375Z",
+    "clearedAt": "2026-12-19T04:04:17.508Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 21,
+    "doneWindowBased": 18,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 183,
+    "arrivedInFaultDoneAfter": 163,
+    "peakBacklog1s": 166,
+    "longestFaultEraSeconds": 54.5,
+    "faultEraClearedSeconds": 1.7,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 2,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 67,
+     "validated": 49,
+     "prepared": 34,
+     "providerDone": 13,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2649,
+    "memoryMiB": 1107,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0897,
+      "memoryMiB": 73.7
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0133,
+      "memoryMiB": 22.7
+     },
+     "postgres": {
+      "cpuCores": 0.0748,
+      "memoryMiB": 47.5
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0339,
+      "memoryMiB": 11.9
+     },
+     "adapter-service": {
+      "cpuCores": 0.011,
+      "memoryMiB": 504.3
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0085,
+      "memoryMiB": 23
+     },
+     "prometheus": {
+      "cpuCores": 0.0034,
+      "memoryMiB": 37.3
+     },
+     "grafana": {
+      "cpuCores": 0.005,
+      "memoryMiB": 117.3
+     },
+     "redpanda": {
+      "cpuCores": 0.0253,
+      "memoryMiB": 269.3
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-PERSTEP-DATABASE-R4-K-01",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-PERSTEP-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 1,
+   "sequence": 17,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T01:43:32.624Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 150,
+   "p95Ms": 27382.1,
+   "p99Ms": 45917.7,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T01:47:32.747Z",
+    "clearedAt": "2026-12-19T01:48:32.875Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 37,
+    "doneWindowBased": 31,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 183,
+    "arrivedInFaultDoneAfter": 147,
+    "peakBacklog1s": 153,
+    "longestFaultEraSeconds": 50.2,
+    "faultEraClearedSeconds": 4.5,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 4,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 107,
+     "validated": 13,
+     "prepared": 24,
+     "providerDone": 3,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2627,
+    "memoryMiB": 1099.6,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0889,
+      "memoryMiB": 77.7
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0113,
+      "memoryMiB": 21.7
+     },
+     "postgres": {
+      "cpuCores": 0.0766,
+      "memoryMiB": 47.3
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0348,
+      "memoryMiB": 11.4
+     },
+     "adapter-service": {
+      "cpuCores": 0.009,
+      "memoryMiB": 495.8
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0063,
+      "memoryMiB": 21.4
+     },
+     "prometheus": {
+      "cpuCores": 0.0039,
+      "memoryMiB": 38.4
+     },
+     "grafana": {
+      "cpuCores": 0.0058,
+      "memoryMiB": 115.5
+     },
+     "redpanda": {
+      "cpuCores": 0.0261,
+      "memoryMiB": 270.4
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-PERSTEP-DATABASE-R4-K-02",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-PERSTEP-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 2,
+   "sequence": 9,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T15:05:50.415Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 150,
+   "p95Ms": 27439.9,
+   "p99Ms": 45497.5,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-18T15:09:50.578Z",
+    "clearedAt": "2026-12-18T15:10:50.716Z",
+    "durationSeconds": 60.14,
+    "doneExactInterval": 35,
+    "doneWindowBased": 31,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 150,
+    "peakBacklog1s": 153,
+    "longestFaultEraSeconds": 50.8,
+    "faultEraClearedSeconds": 4.4,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 4,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 112,
+     "validated": 9,
+     "prepared": 24,
+     "providerDone": 5,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2822,
+    "memoryMiB": 1084.5,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0919,
+      "memoryMiB": 74.9
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0164,
+      "memoryMiB": 20.1
+     },
+     "postgres": {
+      "cpuCores": 0.075,
+      "memoryMiB": 47.3
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0355,
+      "memoryMiB": 12.1
+     },
+     "adapter-service": {
+      "cpuCores": 0.0142,
+      "memoryMiB": 490.3
+     },
+     "callback-receiver": {
+      "cpuCores": 0.011,
+      "memoryMiB": 22.7
+     },
+     "prometheus": {
+      "cpuCores": 0.0042,
+      "memoryMiB": 31.5
+     },
+     "grafana": {
+      "cpuCores": 0.0071,
+      "memoryMiB": 115.1
+     },
+     "redpanda": {
+      "cpuCores": 0.0269,
+      "memoryMiB": 270.5
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-PERSTEP-DATABASE-R4-K-03",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-PERSTEP-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 3,
+   "sequence": 3,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T13:33:38.340Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 149,
+   "p95Ms": 27442.7,
+   "p99Ms": 45519.8,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-18T13:37:38.735Z",
+    "clearedAt": "2026-12-18T13:38:38.863Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 34,
+    "doneWindowBased": 32,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 151,
+    "peakBacklog1s": 153,
+    "longestFaultEraSeconds": 50.5,
+    "faultEraClearedSeconds": 4.4,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 4,
+    "windowRecoverySeconds": 119.5,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.5,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 114,
+     "validated": 4,
+     "prepared": 27,
+     "providerDone": 6,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2733,
+    "memoryMiB": 1086.5,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0975,
+      "memoryMiB": 75.7
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.01,
+      "memoryMiB": 21.7
+     },
+     "postgres": {
+      "cpuCores": 0.0788,
+      "memoryMiB": 47.7
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0366,
+      "memoryMiB": 12.3
+     },
+     "adapter-service": {
+      "cpuCores": 0.0075,
+      "memoryMiB": 485.7
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0044,
+      "memoryMiB": 22.4
+     },
+     "prometheus": {
+      "cpuCores": 0.004,
+      "memoryMiB": 34.3
+     },
+     "grafana": {
+      "cpuCores": 0.0062,
+      "memoryMiB": 117.1
+     },
+     "redpanda": {
+      "cpuCores": 0.0283,
+      "memoryMiB": 269.6
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-PERSTEP-DATABASE-R4-K-04",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-PERSTEP-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 4,
+   "sequence": 41,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T06:58:38.150Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 149,
+   "p95Ms": 27427.6,
+   "p99Ms": 46104.9,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T07:02:38.326Z",
+    "clearedAt": "2026-12-19T07:03:38.464Z",
+    "durationSeconds": 60.14,
+    "doneExactInterval": 34,
+    "doneWindowBased": 31,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 184,
+    "arrivedInFaultDoneAfter": 151,
+    "peakBacklog1s": 153,
+    "longestFaultEraSeconds": 50.3,
+    "faultEraClearedSeconds": 4.5,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 4,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 114,
+     "validated": 6,
+     "prepared": 25,
+     "providerDone": 6,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2688,
+    "memoryMiB": 1118.1,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0955,
+      "memoryMiB": 75.1
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0099,
+      "memoryMiB": 21.4
+     },
+     "postgres": {
+      "cpuCores": 0.0774,
+      "memoryMiB": 47
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0363,
+      "memoryMiB": 11.4
+     },
+     "adapter-service": {
+      "cpuCores": 0.0075,
+      "memoryMiB": 517.1
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0044,
+      "memoryMiB": 21.2
+     },
+     "prometheus": {
+      "cpuCores": 0.0038,
+      "memoryMiB": 40.9
+     },
+     "grafana": {
+      "cpuCores": 0.0068,
+      "memoryMiB": 114.4
+     },
+     "redpanda": {
+      "cpuCores": 0.0272,
+      "memoryMiB": 269.6
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-F-PERSTEP-DATABASE-R4-K-05",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "F-PERSTEP-DATABASE-R4",
+   "arch": "Kafka",
+   "rep": 5,
+   "sequence": 29,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T04:30:00.031Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1824,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.04,
+   "medianMs": 151,
+   "p95Ms": 27789.3,
+   "p99Ms": 45981.3,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "database-delay",
+    "injectedAt": "2026-12-19T04:34:00.158Z",
+    "clearedAt": "2026-12-19T04:35:00.285Z",
+    "durationSeconds": 60.13,
+    "doneExactInterval": 34,
+    "doneWindowBased": 31,
+    "windowsEndingInside": 2,
+    "arrivedInFault": 183,
+    "arrivedInFaultDoneAfter": 150,
+    "peakBacklog1s": 153,
+    "longestFaultEraSeconds": 50.5,
+    "faultEraClearedSeconds": 4.5,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 4,
+    "windowRecoverySeconds": 119.7,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 59.7,
+    "failedRequests": 0,
+    "clientOutageSeconds": 0,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 113,
+     "validated": 6,
+     "prepared": 25,
+     "providerDone": 6,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2703,
+    "memoryMiB": 1094.5,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0864,
+      "memoryMiB": 74.6
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0157,
+      "memoryMiB": 21.2
+     },
+     "postgres": {
+      "cpuCores": 0.0754,
+      "memoryMiB": 47.6
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0343,
+      "memoryMiB": 11.5
+     },
+     "adapter-service": {
+      "cpuCores": 0.0133,
+      "memoryMiB": 504.2
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0109,
+      "memoryMiB": 21.5
+     },
+     "prometheus": {
+      "cpuCores": 0.0032,
+      "memoryMiB": 33.1
+     },
+     "grafana": {
+      "cpuCores": 0.0058,
+      "memoryMiB": 110.7
+     },
+     "redpanda": {
+      "cpuCores": 0.0253,
+      "memoryMiB": 270.1
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-NOFAULT-R4-K-01",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "G-PROVIDER500-NOFAULT-R4",
+   "arch": "Kafka",
+   "rep": 1,
+   "sequence": 23,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T03:03:46.641Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.967,
+   "medianMs": 3645,
+   "p95Ms": 5774.1,
+   "p99Ms": 6771.9,
+   "k6": {
+    "requests": 961,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 729,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 508,
+     "p95Ms": 1600.4
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 793,
+     "p95Ms": 2026.2
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 1431,
+     "p95Ms": 2724.8
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 614,
+     "p95Ms": 1694
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.2318,
+    "memoryMiB": 1089.7,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0721,
+      "memoryMiB": 69.9
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0142,
+      "memoryMiB": 21.8
+     },
+     "postgres": {
+      "cpuCores": 0.0653,
+      "memoryMiB": 44.7
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0283,
+      "memoryMiB": 10.9
+     },
+     "adapter-service": {
+      "cpuCores": 0.0128,
+      "memoryMiB": 496.2
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0093,
+      "memoryMiB": 19
+     },
+     "prometheus": {
+      "cpuCores": 0.0037,
+      "memoryMiB": 34.2
+     },
+     "grafana": {
+      "cpuCores": 0.0064,
+      "memoryMiB": 124.2
+     },
+     "redpanda": {
+      "cpuCores": 0.0197,
+      "memoryMiB": 268.8
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-NOFAULT-R4-K-02",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "G-PROVIDER500-NOFAULT-R4",
+   "arch": "Kafka",
+   "rep": 2,
+   "sequence": 31,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T04:57:47.042Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.983,
+   "medianMs": 3658,
+   "p95Ms": 6363.3,
+   "p99Ms": 7693.1,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 506,
+     "p95Ms": 1569.2
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 723,
+     "p95Ms": 1863.8
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 1406,
+     "p95Ms": 2830.8
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 667,
+     "p95Ms": 1740.6
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.2221,
+    "memoryMiB": 1100.3,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0796,
+      "memoryMiB": 65.8
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0081,
+      "memoryMiB": 19.8
+     },
+     "postgres": {
+      "cpuCores": 0.0667,
+      "memoryMiB": 44.7
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0291,
+      "memoryMiB": 11.1
+     },
+     "adapter-service": {
+      "cpuCores": 0.006,
+      "memoryMiB": 502.1
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0022,
+      "memoryMiB": 22.9
+     },
+     "prometheus": {
+      "cpuCores": 0.004,
+      "memoryMiB": 42.3
+     },
+     "grafana": {
+      "cpuCores": 0.0064,
+      "memoryMiB": 122.9
+     },
+     "redpanda": {
+      "cpuCores": 0.02,
+      "memoryMiB": 268.7
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-NOFAULT-R4-K-03",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "G-PROVIDER500-NOFAULT-R4",
+   "arch": "Kafka",
+   "rep": 3,
+   "sequence": 36,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T05:47:42.686Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.975,
+   "medianMs": 4046.5,
+   "p95Ms": 7192,
+   "p99Ms": 8704.6,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 573,
+     "p95Ms": 1882.6
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 862,
+     "p95Ms": 2131.2
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 1518,
+     "p95Ms": 3244.4
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 787,
+     "p95Ms": 2100
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.2482,
+    "memoryMiB": 1104.6,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0854,
+      "memoryMiB": 68.4
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0111,
+      "memoryMiB": 25.7
+     },
+     "postgres": {
+      "cpuCores": 0.0732,
+      "memoryMiB": 44.4
+     },
+     "toxiproxy": {
+      "cpuCores": 0.031,
+      "memoryMiB": 13.7
+     },
+     "adapter-service": {
+      "cpuCores": 0.0093,
+      "memoryMiB": 506.8
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0043,
+      "memoryMiB": 19.6
+     },
+     "prometheus": {
+      "cpuCores": 0.0041,
+      "memoryMiB": 33.9
+     },
+     "grafana": {
+      "cpuCores": 0.0085,
+      "memoryMiB": 124
+     },
+     "redpanda": {
+      "cpuCores": 0.0213,
+      "memoryMiB": 268.1
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-NOFAULT-R4-K-04",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "G-PROVIDER500-NOFAULT-R4",
+   "arch": "Kafka",
+   "rep": 4,
+   "sequence": 13,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T00:56:57.517Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.975,
+   "medianMs": 3350,
+   "p95Ms": 5284,
+   "p99Ms": 5909.4,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 446,
+     "p95Ms": 1414.8
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 711,
+     "p95Ms": 1703.8
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 1324,
+     "p95Ms": 2658.2
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 612,
+     "p95Ms": 1601.4
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.2462,
+    "memoryMiB": 1521.4,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0735,
+      "memoryMiB": 70.8
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0169,
+      "memoryMiB": 23.2
+     },
+     "postgres": {
+      "cpuCores": 0.0676,
+      "memoryMiB": 74
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0291,
+      "memoryMiB": 18.7
+     },
+     "adapter-service": {
+      "cpuCores": 0.016,
+      "memoryMiB": 495
+     },
+     "callback-receiver": {
+      "cpuCores": 0.012,
+      "memoryMiB": 22.3
+     },
+     "prometheus": {
+      "cpuCores": 0.0034,
+      "memoryMiB": 94.7
+     },
+     "grafana": {
+      "cpuCores": 0.0067,
+      "memoryMiB": 320.8
+     },
+     "redpanda": {
+      "cpuCores": 0.021,
+      "memoryMiB": 401.9
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-NOFAULT-R4-K-05",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "G-PROVIDER500-NOFAULT-R4",
+   "arch": "Kafka",
+   "rep": 5,
+   "sequence": 45,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T07:48:09.590Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.958,
+   "medianMs": 3780,
+   "p95Ms": 7121.8,
+   "p99Ms": 9240.8,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 524,
+     "p95Ms": 1922.6
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 855,
+     "p95Ms": 2485.2
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 1513,
+     "p95Ms": 3430.4
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 672,
+     "p95Ms": 2189
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 3
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.2457,
+    "memoryMiB": 1112.9,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0799,
+      "memoryMiB": 67.2
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0137,
+      "memoryMiB": 19.8
+     },
+     "postgres": {
+      "cpuCores": 0.0685,
+      "memoryMiB": 44.2
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0304,
+      "memoryMiB": 11.8
+     },
+     "adapter-service": {
+      "cpuCores": 0.0127,
+      "memoryMiB": 513.2
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0085,
+      "memoryMiB": 21.3
+     },
+     "prometheus": {
+      "cpuCores": 0.0039,
+      "memoryMiB": 36.8
+     },
+     "grafana": {
+      "cpuCores": 0.0063,
+      "memoryMiB": 130.7
+     },
+     "redpanda": {
+      "cpuCores": 0.0218,
+      "memoryMiB": 267.9
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-NOFAULT-R4-R-01",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "G-PROVIDER500-NOFAULT-R4",
+   "arch": "REST",
+   "rep": 1,
+   "sequence": 22,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T02:57:23.893Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.038,
+   "medianMs": 461,
+   "p95Ms": 1027.6,
+   "p99Ms": 1459.3,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 5,
+     "p95Ms": 8
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 3,
+     "p95Ms": 4
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 446,
+     "p95Ms": 1007.8
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 6,
+     "p95Ms": 9
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.1604,
+    "memoryMiB": 803.4,
+    "serviceMeans": {
+     "rest-async": {
+      "cpuCores": 0.0421,
+      "memoryMiB": 62.9
+     },
+     "gateway-rest-async": {
+      "cpuCores": 0.0067,
+      "memoryMiB": 19.5
+     },
+     "postgres": {
+      "cpuCores": 0.0523,
+      "memoryMiB": 38
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0198,
+      "memoryMiB": 11.1
+     },
+     "adapter-service": {
+      "cpuCores": 0.0159,
+      "memoryMiB": 500.5
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0129,
+      "memoryMiB": 20.4
+     },
+     "prometheus": {
+      "cpuCores": 0.0042,
+      "memoryMiB": 35.2
+     },
+     "grafana": {
+      "cpuCores": 0.0065,
+      "memoryMiB": 115.8
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-NOFAULT-R4-R-02",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "G-PROVIDER500-NOFAULT-R4",
+   "arch": "REST",
+   "rep": 2,
+   "sequence": 32,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T05:04:10.193Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.038,
+   "medianMs": 472,
+   "p95Ms": 1018.8,
+   "p99Ms": 1399.3,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 5,
+     "p95Ms": 7
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 3,
+     "p95Ms": 4
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 454,
+     "p95Ms": 1005.2
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 6,
+     "p95Ms": 9
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.1591,
+    "memoryMiB": 824.4,
+    "serviceMeans": {
+     "rest-async": {
+      "cpuCores": 0.0421,
+      "memoryMiB": 61.6
+     },
+     "gateway-rest-async": {
+      "cpuCores": 0.0074,
+      "memoryMiB": 21.5
+     },
+     "postgres": {
+      "cpuCores": 0.0522,
+      "memoryMiB": 37.8
+     },
+     "toxiproxy": {
+      "cpuCores": 0.02,
+      "memoryMiB": 11.2
+     },
+     "adapter-service": {
+      "cpuCores": 0.0155,
+      "memoryMiB": 505.2
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0123,
+      "memoryMiB": 19.6
+     },
+     "prometheus": {
+      "cpuCores": 0.0036,
+      "memoryMiB": 36.6
+     },
+     "grafana": {
+      "cpuCores": 0.006,
+      "memoryMiB": 130.9
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-NOFAULT-R4-R-03",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "G-PROVIDER500-NOFAULT-R4",
+   "arch": "REST",
+   "rep": 3,
+   "sequence": 35,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T05:41:19.414Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.038,
+   "medianMs": 494,
+   "p95Ms": 1046.2,
+   "p99Ms": 1527.3,
+   "k6": {
+    "requests": 961,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 729,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 5,
+     "p95Ms": 10
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 3,
+     "p95Ms": 5
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 474,
+     "p95Ms": 1031.2
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 6,
+     "p95Ms": 9
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.1724,
+    "memoryMiB": 814.1,
+    "serviceMeans": {
+     "rest-async": {
+      "cpuCores": 0.0501,
+      "memoryMiB": 65.2
+     },
+     "gateway-rest-async": {
+      "cpuCores": 0.0201,
+      "memoryMiB": 23.4
+     },
+     "postgres": {
+      "cpuCores": 0.0574,
+      "memoryMiB": 39.7
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0215,
+      "memoryMiB": 11.3
+     },
+     "adapter-service": {
+      "cpuCores": 0.0076,
+      "memoryMiB": 506.1
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0034,
+      "memoryMiB": 18.7
+     },
+     "prometheus": {
+      "cpuCores": 0.0047,
+      "memoryMiB": 30.9
+     },
+     "grafana": {
+      "cpuCores": 0.0076,
+      "memoryMiB": 118.8
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-NOFAULT-R4-R-04",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "G-PROVIDER500-NOFAULT-R4",
+   "arch": "REST",
+   "rep": 4,
+   "sequence": 14,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T01:03:24.479Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.038,
+   "medianMs": 471,
+   "p95Ms": 1076,
+   "p99Ms": 1350.2,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 5,
+     "p95Ms": 7
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 3,
+     "p95Ms": 4
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 452,
+     "p95Ms": 1061
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 6,
+     "p95Ms": 8
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.1532,
+    "memoryMiB": 801.5,
+    "serviceMeans": {
+     "rest-async": {
+      "cpuCores": 0.0439,
+      "memoryMiB": 63.2
+     },
+     "gateway-rest-async": {
+      "cpuCores": 0.0074,
+      "memoryMiB": 19.6
+     },
+     "postgres": {
+      "cpuCores": 0.0536,
+      "memoryMiB": 37.5
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0198,
+      "memoryMiB": 11.3
+     },
+     "adapter-service": {
+      "cpuCores": 0.0113,
+      "memoryMiB": 489.8
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0081,
+      "memoryMiB": 20.4
+     },
+     "prometheus": {
+      "cpuCores": 0.0037,
+      "memoryMiB": 35.9
+     },
+     "grafana": {
+      "cpuCores": 0.0054,
+      "memoryMiB": 123.8
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-NOFAULT-R4-R-05",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "G-PROVIDER500-NOFAULT-R4",
+   "arch": "REST",
+   "rep": 5,
+   "sequence": 44,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T07:41:45.890Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.038,
+   "medianMs": 490,
+   "p95Ms": 1091.8,
+   "p99Ms": 1447.7,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 5,
+     "p95Ms": 10
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 3,
+     "p95Ms": 5
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 471,
+     "p95Ms": 1076.6
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 6,
+     "p95Ms": 9
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.1706,
+    "memoryMiB": 822.3,
+    "serviceMeans": {
+     "rest-async": {
+      "cpuCores": 0.0502,
+      "memoryMiB": 62.2
+     },
+     "gateway-rest-async": {
+      "cpuCores": 0.0088,
+      "memoryMiB": 21.4
+     },
+     "postgres": {
+      "cpuCores": 0.0568,
+      "memoryMiB": 37.4
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0214,
+      "memoryMiB": 10.8
+     },
+     "adapter-service": {
+      "cpuCores": 0.0127,
+      "memoryMiB": 513.7
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0086,
+      "memoryMiB": 18.7
+     },
+     "prometheus": {
+      "cpuCores": 0.0049,
+      "memoryMiB": 37.5
+     },
+     "grafana": {
+      "cpuCores": 0.0072,
+      "memoryMiB": 120.6
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-H-REBALANCE10-APPKILL-R4-K-01",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "H-REBALANCE10-APPKILL-R4",
+   "arch": "Kafka",
+   "rep": 1,
+   "sequence": 24,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T03:13:10.818Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1696,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.827,
+   "medianMs": 147,
+   "p95Ms": 173,
+   "p99Ms": 213,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 167,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "app-kill",
+    "injectedAt": "2026-12-19T03:17:11.145Z",
+    "clearedAt": "2026-12-19T03:17:52.855Z",
+    "durationSeconds": 41.71,
+    "doneExactInterval": 1,
+    "doneWindowBased": 0,
+    "windowsEndingInside": 1,
+    "arrivedInFault": 1,
+    "arrivedInFaultDoneAfter": 1,
+    "peakBacklog1s": 1,
+    "longestFaultEraSeconds": 42,
+    "faultEraClearedSeconds": 0.1,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 0,
+    "windowRecoverySeconds": 108,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 48,
+    "failedRequests": 167,
+    "clientOutageSeconds": 41.5,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 1,
+     "validated": 0,
+     "prepared": 0,
+     "providerDone": 0,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2551,
+    "memoryMiB": 1085.8,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0867,
+      "memoryMiB": 63.9
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0145,
+      "memoryMiB": 22.5
+     },
+     "postgres": {
+      "cpuCores": 0.0667,
+      "memoryMiB": 44.5
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0308,
+      "memoryMiB": 11.1
+     },
+     "adapter-service": {
+      "cpuCores": 0.0118,
+      "memoryMiB": 500.7
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0094,
+      "memoryMiB": 23.1
+     },
+     "prometheus": {
+      "cpuCores": 0.0031,
+      "memoryMiB": 35.8
+     },
+     "grafana": {
+      "cpuCores": 0.0055,
+      "memoryMiB": 112.5
+     },
+     "redpanda": {
+      "cpuCores": 0.0266,
+      "memoryMiB": 271.7
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-H-REBALANCE10-APPKILL-R4-K-02",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "H-REBALANCE10-APPKILL-R4",
+   "arch": "Kafka",
+   "rep": 2,
+   "sequence": 21,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T02:45:02.584Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1696,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.827,
+   "medianMs": 146,
+   "p95Ms": 172,
+   "p99Ms": 209.1,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 167,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "app-kill",
+    "injectedAt": "2026-12-19T02:49:02.919Z",
+    "clearedAt": "2026-12-19T02:49:44.627Z",
+    "durationSeconds": 41.71,
+    "doneExactInterval": 1,
+    "doneWindowBased": 0,
+    "windowsEndingInside": 1,
+    "arrivedInFault": 1,
+    "arrivedInFaultDoneAfter": 1,
+    "peakBacklog1s": 1,
+    "longestFaultEraSeconds": 41.9,
+    "faultEraClearedSeconds": 0.1,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 0,
+    "windowRecoverySeconds": 108,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 48,
+    "failedRequests": 167,
+    "clientOutageSeconds": 41.5,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 0,
+     "validated": 1,
+     "prepared": 0,
+     "providerDone": 0,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2587,
+    "memoryMiB": 1094.4,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0865,
+      "memoryMiB": 64.5
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0155,
+      "memoryMiB": 22.9
+     },
+     "postgres": {
+      "cpuCores": 0.0671,
+      "memoryMiB": 44.5
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0305,
+      "memoryMiB": 11.1
+     },
+     "adapter-service": {
+      "cpuCores": 0.0127,
+      "memoryMiB": 498
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0103,
+      "memoryMiB": 22.2
+     },
+     "prometheus": {
+      "cpuCores": 0.0034,
+      "memoryMiB": 33.8
+     },
+     "grafana": {
+      "cpuCores": 0.0058,
+      "memoryMiB": 125.7
+     },
+     "redpanda": {
+      "cpuCores": 0.0269,
+      "memoryMiB": 271.7
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-H-REBALANCE10-APPKILL-R4-K-03",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "H-REBALANCE10-APPKILL-R4",
+   "arch": "Kafka",
+   "rep": 3,
+   "sequence": 33,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T05:13:33.543Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1695,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.825,
+   "medianMs": 147,
+   "p95Ms": 176,
+   "p99Ms": 222,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 168,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "app-kill",
+    "injectedAt": "2026-12-19T05:17:33.897Z",
+    "clearedAt": "2026-12-19T05:18:15.653Z",
+    "durationSeconds": 41.76,
+    "doneExactInterval": 0,
+    "doneWindowBased": 0,
+    "windowsEndingInside": 1,
+    "arrivedInFault": 0,
+    "arrivedInFaultDoneAfter": 0,
+    "peakBacklog1s": 1,
+    "longestFaultEraSeconds": 42.1,
+    "faultEraClearedSeconds": 0,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 0,
+    "windowRecoverySeconds": 107.9,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 47.9,
+    "failedRequests": 168,
+    "clientOutageSeconds": 41.8,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 0,
+     "validated": 0,
+     "prepared": 0,
+     "providerDone": 1,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2617,
+    "memoryMiB": 1091.9,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0907,
+      "memoryMiB": 64.3
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0142,
+      "memoryMiB": 22.5
+     },
+     "postgres": {
+      "cpuCores": 0.0683,
+      "memoryMiB": 43.6
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0307,
+      "memoryMiB": 11.4
+     },
+     "adapter-service": {
+      "cpuCores": 0.0114,
+      "memoryMiB": 509.8
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0086,
+      "memoryMiB": 22.5
+     },
+     "prometheus": {
+      "cpuCores": 0.0039,
+      "memoryMiB": 34.6
+     },
+     "grafana": {
+      "cpuCores": 0.0058,
+      "memoryMiB": 112.4
+     },
+     "redpanda": {
+      "cpuCores": 0.0281,
+      "memoryMiB": 270.8
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-H-REBALANCE10-APPKILL-R4-K-04",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "H-REBALANCE10-APPKILL-R4",
+   "arch": "Kafka",
+   "rep": 4,
+   "sequence": 43,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T07:29:24.854Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1696,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.827,
+   "medianMs": 146,
+   "p95Ms": 171,
+   "p99Ms": 202,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 167,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "app-kill",
+    "injectedAt": "2026-12-19T07:33:25.172Z",
+    "clearedAt": "2026-12-19T07:34:06.932Z",
+    "durationSeconds": 41.76,
+    "doneExactInterval": 1,
+    "doneWindowBased": 0,
+    "windowsEndingInside": 1,
+    "arrivedInFault": 1,
+    "arrivedInFaultDoneAfter": 1,
+    "peakBacklog1s": 1,
+    "longestFaultEraSeconds": 42,
+    "faultEraClearedSeconds": 0.1,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 0,
+    "windowRecoverySeconds": 107.9,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 47.9,
+    "failedRequests": 167,
+    "clientOutageSeconds": 41.5,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 0,
+     "validated": 1,
+     "prepared": 0,
+     "providerDone": 0,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.258,
+    "memoryMiB": 1113.6,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0892,
+      "memoryMiB": 65.6
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0136,
+      "memoryMiB": 23
+     },
+     "postgres": {
+      "cpuCores": 0.0677,
+      "memoryMiB": 44.3
+     },
+     "toxiproxy": {
+      "cpuCores": 0.031,
+      "memoryMiB": 11.2
+     },
+     "adapter-service": {
+      "cpuCores": 0.0107,
+      "memoryMiB": 516.2
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0083,
+      "memoryMiB": 22.4
+     },
+     "prometheus": {
+      "cpuCores": 0.0038,
+      "memoryMiB": 42.7
+     },
+     "grafana": {
+      "cpuCores": 0.006,
+      "memoryMiB": 117.8
+     },
+     "redpanda": {
+      "cpuCores": 0.0277,
+      "memoryMiB": 270.4
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-H-REBALANCE10-APPKILL-R4-K-05",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "H-REBALANCE10-APPKILL-R4",
+   "arch": "Kafka",
+   "rep": 5,
+   "sequence": 1,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T13:02:53.477Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1696,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.827,
+   "medianMs": 146,
+   "p95Ms": 171,
+   "p99Ms": 204.1,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 167,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "app-kill",
+    "injectedAt": "2026-12-18T13:06:53.811Z",
+    "clearedAt": "2026-12-18T13:07:35.511Z",
+    "durationSeconds": 41.7,
+    "doneExactInterval": 1,
+    "doneWindowBased": 0,
+    "windowsEndingInside": 1,
+    "arrivedInFault": 1,
+    "arrivedInFaultDoneAfter": 1,
+    "peakBacklog1s": 1,
+    "longestFaultEraSeconds": 41.9,
+    "faultEraClearedSeconds": 0.2,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 0,
+    "windowRecoverySeconds": 108,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 48,
+    "failedRequests": 167,
+    "clientOutageSeconds": 41.5,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 1,
+     "validated": 0,
+     "prepared": 0,
+     "providerDone": 0,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2502,
+    "memoryMiB": 1075.6,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0908,
+      "memoryMiB": 64.8
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0077,
+      "memoryMiB": 22.7
+     },
+     "postgres": {
+      "cpuCores": 0.0722,
+      "memoryMiB": 44.2
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0324,
+      "memoryMiB": 12.2
+     },
+     "adapter-service": {
+      "cpuCores": 0.0048,
+      "memoryMiB": 482.5
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0017,
+      "memoryMiB": 22.3
+     },
+     "prometheus": {
+      "cpuCores": 0.0042,
+      "memoryMiB": 36.5
+     },
+     "grafana": {
+      "cpuCores": 0.0081,
+      "memoryMiB": 118.4
+     },
+     "redpanda": {
+      "cpuCores": 0.0283,
+      "memoryMiB": 272
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-01",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "H-REBALANCE60-APPKILL-R4",
+   "arch": "Kafka",
+   "rep": 1,
+   "sequence": 25,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T03:28:32.709Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1544,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.573,
+   "medianMs": 147,
+   "p95Ms": 173,
+   "p99Ms": 215.6,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 367,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "app-kill",
+    "injectedAt": "2026-12-19T03:32:33.019Z",
+    "clearedAt": "2026-12-19T03:34:04.757Z",
+    "durationSeconds": 91.74,
+    "doneExactInterval": 1,
+    "doneWindowBased": 0,
+    "windowsEndingInside": 3,
+    "arrivedInFault": 1,
+    "arrivedInFaultDoneAfter": 1,
+    "peakBacklog1s": 1,
+    "longestFaultEraSeconds": 92,
+    "faultEraClearedSeconds": 0.2,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 0,
+    "windowRecoverySeconds": 178,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 58,
+    "failedRequests": 367,
+    "clientOutageSeconds": 91.5,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 1,
+     "validated": 0,
+     "prepared": 0,
+     "providerDone": 0,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2428,
+    "memoryMiB": 1096.9,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.081,
+      "memoryMiB": 61
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0165,
+      "memoryMiB": 24.2
+     },
+     "postgres": {
+      "cpuCores": 0.0607,
+      "memoryMiB": 43.1
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0277,
+      "memoryMiB": 11.2
+     },
+     "adapter-service": {
+      "cpuCores": 0.013,
+      "memoryMiB": 500
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0108,
+      "memoryMiB": 22.4
+     },
+     "prometheus": {
+      "cpuCores": 0.0032,
+      "memoryMiB": 39.4
+     },
+     "grafana": {
+      "cpuCores": 0.005,
+      "memoryMiB": 124
+     },
+     "redpanda": {
+      "cpuCores": 0.0249,
+      "memoryMiB": 271.6
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-02",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "H-REBALANCE60-APPKILL-R4",
+   "arch": "Kafka",
+   "rep": 2,
+   "sequence": 20,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T02:29:39.704Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1544,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.573,
+   "medianMs": 148,
+   "p95Ms": 173,
+   "p99Ms": 215,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 367,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "app-kill",
+    "injectedAt": "2026-12-19T02:33:40.012Z",
+    "clearedAt": "2026-12-19T02:35:11.649Z",
+    "durationSeconds": 91.64,
+    "doneExactInterval": 0,
+    "doneWindowBased": 0,
+    "windowsEndingInside": 3,
+    "arrivedInFault": 0,
+    "arrivedInFaultDoneAfter": 0,
+    "peakBacklog1s": 1,
+    "longestFaultEraSeconds": 92,
+    "faultEraClearedSeconds": 0,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 0,
+    "windowRecoverySeconds": 118.1,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 58.1,
+    "failedRequests": 367,
+    "clientOutageSeconds": 91.5,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 0,
+     "validated": 0,
+     "prepared": 0,
+     "providerDone": 1,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2416,
+    "memoryMiB": 1080.1,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0813,
+      "memoryMiB": 60.1
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0147,
+      "memoryMiB": 22.8
+     },
+     "postgres": {
+      "cpuCores": 0.0618,
+      "memoryMiB": 42.4
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0282,
+      "memoryMiB": 11.2
+     },
+     "adapter-service": {
+      "cpuCores": 0.0113,
+      "memoryMiB": 499.1
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0088,
+      "memoryMiB": 22.4
+     },
+     "prometheus": {
+      "cpuCores": 0.0036,
+      "memoryMiB": 31.8
+     },
+     "grafana": {
+      "cpuCores": 0.0064,
+      "memoryMiB": 119.7
+     },
+     "redpanda": {
+      "cpuCores": 0.0255,
+      "memoryMiB": 270.6
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-03",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "H-REBALANCE60-APPKILL-R4",
+   "arch": "Kafka",
+   "rep": 3,
+   "sequence": 34,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T05:28:56.412Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1544,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.573,
+   "medianMs": 147,
+   "p95Ms": 194,
+   "p99Ms": 228,
+   "k6": {
+    "requests": 2401,
+    "failedRequests": 367,
+    "droppedIterations": 0,
+    "newTransfers": 1824,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "app-kill",
+    "injectedAt": "2026-12-19T05:32:56.760Z",
+    "clearedAt": "2026-12-19T05:34:28.565Z",
+    "durationSeconds": 91.81,
+    "doneExactInterval": 0,
+    "doneWindowBased": 0,
+    "windowsEndingInside": 3,
+    "arrivedInFault": 1,
+    "arrivedInFaultDoneAfter": 1,
+    "peakBacklog1s": 1,
+    "longestFaultEraSeconds": 92.2,
+    "faultEraClearedSeconds": 0.1,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 0,
+    "windowRecoverySeconds": 117.8,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 57.8,
+    "failedRequests": 367,
+    "clientOutageSeconds": 91.5,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 0,
+     "validated": 1,
+     "prepared": 0,
+     "providerDone": 1,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.257,
+    "memoryMiB": 1086.2,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0848,
+      "memoryMiB": 62.3
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0182,
+      "memoryMiB": 24.1
+     },
+     "postgres": {
+      "cpuCores": 0.0611,
+      "memoryMiB": 42.8
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0285,
+      "memoryMiB": 11.1
+     },
+     "adapter-service": {
+      "cpuCores": 0.0148,
+      "memoryMiB": 507.2
+     },
+     "callback-receiver": {
+      "cpuCores": 0.012,
+      "memoryMiB": 21.6
+     },
+     "prometheus": {
+      "cpuCores": 0.0038,
+      "memoryMiB": 29.9
+     },
+     "grafana": {
+      "cpuCores": 0.0063,
+      "memoryMiB": 116.8
+     },
+     "redpanda": {
+      "cpuCores": 0.0275,
+      "memoryMiB": 270.4
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-04",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "H-REBALANCE60-APPKILL-R4",
+   "arch": "Kafka",
+   "rep": 4,
+   "sequence": 42,
+   "status": "INVALID",
+   "failedGates": [
+    "architectureIsolated"
+   ],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T07:14:01.424Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1544,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.573,
+   "medianMs": 147,
+   "p95Ms": 173,
+   "p99Ms": 222,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 367,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "app-kill",
+    "injectedAt": "2026-12-19T07:18:01.742Z",
+    "clearedAt": "2026-12-19T07:19:33.419Z",
+    "durationSeconds": 91.68,
+    "doneExactInterval": 0,
+    "doneWindowBased": 0,
+    "windowsEndingInside": 3,
+    "arrivedInFault": 0,
+    "arrivedInFaultDoneAfter": 0,
+    "peakBacklog1s": 1,
+    "longestFaultEraSeconds": 92,
+    "faultEraClearedSeconds": 0,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 0,
+    "windowRecoverySeconds": 118,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 58,
+    "failedRequests": 367,
+    "clientOutageSeconds": 91.5,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 0,
+     "validated": 0,
+     "prepared": 0,
+     "providerDone": 1,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2441,
+    "memoryMiB": 1101,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0863,
+      "memoryMiB": 60.1
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0128,
+      "memoryMiB": 23.8
+     },
+     "postgres": {
+      "cpuCores": 0.0622,
+      "memoryMiB": 42.2
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0291,
+      "memoryMiB": 11.1
+     },
+     "adapter-service": {
+      "cpuCores": 0.0087,
+      "memoryMiB": 514.2
+     },
+     "callback-receiver": {
+      "cpuCores": 0.006,
+      "memoryMiB": 24.1
+     },
+     "prometheus": {
+      "cpuCores": 0.0039,
+      "memoryMiB": 38.4
+     },
+     "grafana": {
+      "cpuCores": 0.008,
+      "memoryMiB": 115.6
+     },
+     "redpanda": {
+      "cpuCores": 0.0271,
+      "memoryMiB": 271.5
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-05",
+   "root": "public-evidence/results-camera-ready-v1",
+   "cell": "H-REBALANCE60-APPKILL-R4",
+   "arch": "Kafka",
+   "rep": 5,
+   "sequence": 2,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-18T13:18:15.601Z",
+   "offeredRate": 4,
+   "measurementSeconds": 600,
+   "batteryFraction": null,
+   "completed": 1544,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 2.573,
+   "medianMs": 145,
+   "p95Ms": 172,
+   "p99Ms": 221.6,
+   "k6": {
+    "requests": 2402,
+    "failedRequests": 367,
+    "droppedIterations": 0,
+    "newTransfers": 1825,
+    "statusReads": 480,
+    "replays": 96
+   },
+   "hops": null,
+   "fault": {
+    "scenario": "app-kill",
+    "injectedAt": "2026-12-18T13:22:15.901Z",
+    "clearedAt": "2026-12-18T13:23:47.622Z",
+    "durationSeconds": 91.72,
+    "doneExactInterval": 1,
+    "doneWindowBased": 0,
+    "windowsEndingInside": 3,
+    "arrivedInFault": 1,
+    "arrivedInFaultDoneAfter": 1,
+    "peakBacklog1s": 1,
+    "longestFaultEraSeconds": 92,
+    "faultEraClearedSeconds": 0.1,
+    "rateRestoredSeconds": 0,
+    "latencyRestoredSeconds": 0,
+    "windowRecoverySeconds": 118,
+    "windowRecoveryCensored": false,
+    "windowBacklogClearanceSeconds": 58,
+    "failedRequests": 367,
+    "clientOutageSeconds": 91.5,
+    "unfinishedAtFaultEnd": {
+     "notStarted": 1,
+     "validated": 0,
+     "prepared": 0,
+     "providerDone": 0,
+     "terminal": 0
+    }
+   },
+   "resources": {
+    "samples": 294,
+    "cpuCores": 0.2503,
+    "memoryMiB": 1068.8,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0819,
+      "memoryMiB": 60.7
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0169,
+      "memoryMiB": 24.5
+     },
+     "postgres": {
+      "cpuCores": 0.0611,
+      "memoryMiB": 42.5
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0282,
+      "memoryMiB": 12.2
+     },
+     "adapter-service": {
+      "cpuCores": 0.0134,
+      "memoryMiB": 484.6
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0113,
+      "memoryMiB": 22.5
+     },
+     "prometheus": {
+      "cpuCores": 0.0039,
+      "memoryMiB": 34.7
+     },
+     "grafana": {
+      "cpuCores": 0.007,
+      "memoryMiB": 115.2
+     },
+     "redpanda": {
+      "cpuCores": 0.0266,
+      "memoryMiB": 271.9
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-OLDEST-NOFAULT-R4-K-01",
+   "root": "public-evidence/results-camera-ready-followup-v1",
+   "cell": "G-PROVIDER500-OLDEST-NOFAULT-R4",
+   "arch": "Kafka",
+   "rep": 1,
+   "sequence": 2,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T08:11:47.076Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.013,
+   "medianMs": 1235,
+   "p95Ms": 2668.8,
+   "p99Ms": 3309.1,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 7,
+     "p95Ms": 15
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 31,
+     "p95Ms": 54
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 1151,
+     "p95Ms": 2569
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 36,
+     "p95Ms": 61.6
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.2593,
+    "memoryMiB": 1099.8,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0937,
+      "memoryMiB": 70
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0078,
+      "memoryMiB": 19.5
+     },
+     "postgres": {
+      "cpuCores": 0.0761,
+      "memoryMiB": 43.5
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0345,
+      "memoryMiB": 11.5
+     },
+     "adapter-service": {
+      "cpuCores": 0.006,
+      "memoryMiB": 511.9
+     },
+     "callback-receiver": {
+      "cpuCores": 0.002,
+      "memoryMiB": 18.7
+     },
+     "prometheus": {
+      "cpuCores": 0.0039,
+      "memoryMiB": 35.1
+     },
+     "grafana": {
+      "cpuCores": 0.0071,
+      "memoryMiB": 121.3
+     },
+     "redpanda": {
+      "cpuCores": 0.0282,
+      "memoryMiB": 268.3
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-OLDEST-NOFAULT-R4-K-02",
+   "root": "public-evidence/results-camera-ready-followup-v1",
+   "cell": "G-PROVIDER500-OLDEST-NOFAULT-R4",
+   "arch": "Kafka",
+   "rep": 2,
+   "sequence": 3,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T08:18:11.702Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.021,
+   "medianMs": 1323,
+   "p95Ms": 2622.2,
+   "p99Ms": 3079.6,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 7,
+     "p95Ms": 13
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 33,
+     "p95Ms": 54
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 1250,
+     "p95Ms": 2509
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 34,
+     "p95Ms": 61
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.2503,
+    "memoryMiB": 1115,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0815,
+      "memoryMiB": 69.8
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0151,
+      "memoryMiB": 20.7
+     },
+     "postgres": {
+      "cpuCores": 0.0667,
+      "memoryMiB": 42.1
+     },
+     "toxiproxy": {
+      "cpuCores": 0.031,
+      "memoryMiB": 10.9
+     },
+     "adapter-service": {
+      "cpuCores": 0.0099,
+      "memoryMiB": 514.2
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0119,
+      "memoryMiB": 20.3
+     },
+     "prometheus": {
+      "cpuCores": 0.0036,
+      "memoryMiB": 38.4
+     },
+     "grafana": {
+      "cpuCores": 0.0056,
+      "memoryMiB": 128.4
+     },
+     "redpanda": {
+      "cpuCores": 0.025,
+      "memoryMiB": 270.2
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-OLDEST-NOFAULT-R4-K-03",
+   "root": "public-evidence/results-camera-ready-followup-v1",
+   "cell": "G-PROVIDER500-OLDEST-NOFAULT-R4",
+   "arch": "Kafka",
+   "rep": 3,
+   "sequence": 4,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T08:24:34.473Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.033,
+   "medianMs": 1397,
+   "p95Ms": 2753.6,
+   "p99Ms": 3051.8,
+   "k6": {
+    "requests": 961,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 729,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 8,
+     "p95Ms": 14
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 33,
+     "p95Ms": 54
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 1327,
+     "p95Ms": 2637.8
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 34,
+     "p95Ms": 59
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.2619,
+    "memoryMiB": 1116.4,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0949,
+      "memoryMiB": 69.7
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0088,
+      "memoryMiB": 20.9
+     },
+     "postgres": {
+      "cpuCores": 0.0747,
+      "memoryMiB": 42.4
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0356,
+      "memoryMiB": 11
+     },
+     "adapter-service": {
+      "cpuCores": 0.0069,
+      "memoryMiB": 512.7
+     },
+     "callback-receiver": {
+      "cpuCores": 0.003,
+      "memoryMiB": 20.8
+     },
+     "prometheus": {
+      "cpuCores": 0.0044,
+      "memoryMiB": 43.9
+     },
+     "grafana": {
+      "cpuCores": 0.0064,
+      "memoryMiB": 127.1
+     },
+     "redpanda": {
+      "cpuCores": 0.0272,
+      "memoryMiB": 267.9
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-OLDEST-NOFAULT-R4-K-04",
+   "root": "public-evidence/results-camera-ready-followup-v1",
+   "cell": "G-PROVIDER500-OLDEST-NOFAULT-R4",
+   "arch": "Kafka",
+   "rep": 4,
+   "sequence": 1,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T08:05:21.900Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.021,
+   "medianMs": 1323,
+   "p95Ms": 2817.6,
+   "p99Ms": 3788.7,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 8,
+     "p95Ms": 23
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 33,
+     "p95Ms": 55
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 1240,
+     "p95Ms": 2704.4
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 36,
+     "p95Ms": 66
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 2
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.2686,
+    "memoryMiB": 1536.6,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.1005,
+      "memoryMiB": 74.4
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0082,
+      "memoryMiB": 21
+     },
+     "postgres": {
+      "cpuCores": 0.0753,
+      "memoryMiB": 72.5
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0346,
+      "memoryMiB": 18.3
+     },
+     "adapter-service": {
+      "cpuCores": 0.0071,
+      "memoryMiB": 518.1
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0023,
+      "memoryMiB": 22.2
+     },
+     "prometheus": {
+      "cpuCores": 0.0042,
+      "memoryMiB": 96.6
+     },
+     "grafana": {
+      "cpuCores": 0.0074,
+      "memoryMiB": 310.9
+     },
+     "redpanda": {
+      "cpuCores": 0.029,
+      "memoryMiB": 402.6
+     }
+    }
+   }
+  },
+  {
+   "runId": "CAMP-G-PROVIDER500-OLDEST-NOFAULT-R4-K-05",
+   "root": "public-evidence/results-camera-ready-followup-v1",
+   "cell": "G-PROVIDER500-OLDEST-NOFAULT-R4",
+   "arch": "Kafka",
+   "rep": 5,
+   "sequence": 5,
+   "status": "QUALIFIED",
+   "failedGates": [],
+   "safetyPassed": true,
+   "measurementStart": "2026-12-19T08:30:58.374Z",
+   "offeredRate": 4,
+   "measurementSeconds": 240,
+   "batteryFraction": null,
+   "completed": 729,
+   "failed": 0,
+   "pendingAfterDrain": 0,
+   "correctGoodput": 3.029,
+   "medianMs": 1374,
+   "p95Ms": 3237.8,
+   "p99Ms": 3992.1,
+   "k6": {
+    "requests": 962,
+    "failedRequests": 0,
+    "droppedIterations": 0,
+    "newTransfers": 730,
+    "statusReads": 192,
+    "replays": 39
+   },
+   "hops": [
+    {
+     "from": "API_RECEIVED",
+     "to": "STATE_TRANSITION:VALIDATED",
+     "medianMs": 7,
+     "p95Ms": 23.8
+    },
+    {
+     "from": "STATE_TRANSITION:VALIDATED",
+     "to": "STATE_TRANSITION:PREPARED",
+     "medianMs": 32,
+     "p95Ms": 55
+    },
+    {
+     "from": "STATE_TRANSITION:PREPARED",
+     "to": "PROVIDER_ATTEMPT",
+     "medianMs": 1275,
+     "p95Ms": 3093.6
+    },
+    {
+     "from": "PROVIDER_ATTEMPT",
+     "to": "TERMINAL_STATE",
+     "medianMs": 35,
+     "p95Ms": 65.6
+    },
+    {
+     "from": "TERMINAL_STATE",
+     "to": "COMMIT_CONFIRMED",
+     "medianMs": 1,
+     "p95Ms": 3
+    }
+   ],
+   "fault": null,
+   "resources": {
+    "samples": 117,
+    "cpuCores": 0.2656,
+    "memoryMiB": 1110.2,
+    "serviceMeans": {
+     "kafka-async": {
+      "cpuCores": 0.0957,
+      "memoryMiB": 70.7
+     },
+     "gateway-kafka-async": {
+      "cpuCores": 0.0093,
+      "memoryMiB": 21.3
+     },
+     "postgres": {
+      "cpuCores": 0.0748,
+      "memoryMiB": 41.9
+     },
+     "toxiproxy": {
+      "cpuCores": 0.0334,
+      "memoryMiB": 11.2
+     },
+     "adapter-service": {
+      "cpuCores": 0.0068,
+      "memoryMiB": 515.3
+     },
+     "callback-receiver": {
+      "cpuCores": 0.0044,
+      "memoryMiB": 22.6
+     },
+     "prometheus": {
+      "cpuCores": 0.0045,
+      "memoryMiB": 36.7
+     },
+     "grafana": {
+      "cpuCores": 0.0081,
+      "memoryMiB": 122.4
+     },
+     "redpanda": {
+      "cpuCores": 0.0286,
+      "memoryMiB": 268.1
+     }
+    }
+   }
+  }
+ ]
+}

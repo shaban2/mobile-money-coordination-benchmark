@@ -1,0 +1,39 @@
+{
+  "currentStatus": "QUALIFIED",
+  "events": [
+    {
+      "status": "STAGING",
+      "occurredAt": "2026-12-19T01:01:09.427Z"
+    },
+    {
+      "status": "WARMUP",
+      "occurredAt": "2026-12-19T01:01:23.294Z"
+    },
+    {
+      "status": "STARTING_LOAD",
+      "occurredAt": "2026-12-19T01:03:24.189Z",
+      "offeredRate": 4
+    },
+    {
+      "status": "MEASUREMENT",
+      "occurredAt": "2026-12-19T01:03:24.797Z",
+      "measurementStartedAt": "2026-12-19T01:03:24.479Z"
+    },
+    {
+      "status": "DRAINING",
+      "occurredAt": "2026-12-19T01:07:26.845Z"
+    },
+    {
+      "status": "OBSERVATION_ENDED",
+      "occurredAt": "2026-12-19T01:07:26.853Z"
+    },
+    {
+      "status": "QUALIFYING",
+      "occurredAt": "2026-12-19T01:07:27.252Z"
+    },
+    {
+      "status": "QUALIFIED",
+      "occurredAt": "2026-12-19T01:07:27.341Z"
+    }
+  ]
+}

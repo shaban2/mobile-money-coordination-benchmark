@@ -3,6 +3,7 @@
 // Usage: node scripts/analyze-campaign.mjs [root ...]
 // Default roots: results-revision-campaign-v2 results-revision-extension-v1
 // Output: .research/revision-v2/campaign-analysis.json and campaign-runs.csv
+// Set ANALYSIS_OUT to write to another folder, as scripts/analyze-camera-ready.mjs does.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import path from 'node:path';
@@ -11,7 +12,7 @@ import { pairedContrast, holm } from '../src/experiment/analysis.js';
 
 const cwd = process.cwd();
 const roots = process.argv.slice(2).length ? process.argv.slice(2) : ['results-revision-campaign-v2', 'results-revision-extension-v1'];
-const outDir = path.join(cwd, '.research/revision-v2');
+const outDir = path.resolve(cwd, process.env.ANALYSIS_OUT ?? '.research/revision-v2');
 const at = (v) => Date.parse(v);
 const round = (v, d = 3) => (v == null || !Number.isFinite(v) ? null : Number(v.toFixed(d)));
 const median = (xs) => (xs.length ? quantile(xs, 0.5) : null);

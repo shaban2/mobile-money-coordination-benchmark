@@ -1,0 +1,537 @@
+{
+ "note": "Settings F, G and H: five runs each, median and range. G-PROVIDER500-OLDEST was added after the other 45 runs were analysed.",
+ "runCount": 50,
+ "statusCounts": {
+  "QUALIFIED": 47,
+  "CENSORED": 2,
+  "INVALID": 1
+ },
+ "safetyFailures": 0,
+ "transfersMeasured": 72734,
+ "settings": {
+  "F-DEFAULT-DATABASE-R4|Kafka": {
+   "runs": 5,
+   "notQualified": [
+    {
+     "runId": "CAMP-F-DEFAULT-DATABASE-R4-K-04",
+     "status": "CENSORED",
+     "failedGates": []
+    }
+   ],
+   "doneInsideDelay": {
+    "n": 5,
+    "median": 16,
+    "min": 14,
+    "max": 19
+   }
+  },
+  "F-DEFAULT-DATABASE-R4|REST": {
+   "runs": 5,
+   "notQualified": [],
+   "doneInsideDelay": {
+    "n": 5,
+    "median": 73,
+    "min": 72,
+    "max": 74
+   }
+  },
+  "F-LATER-DATABASE-R4|Kafka": {
+   "runs": 5,
+   "notQualified": [],
+   "doneInsideDelay": {
+    "n": 5,
+    "median": 45,
+    "min": 45,
+    "max": 46
+   }
+  },
+  "F-OLDEST-DATABASE-R4|Kafka": {
+   "runs": 5,
+   "notQualified": [
+    {
+     "runId": "CAMP-F-OLDEST-DATABASE-R4-K-01",
+     "status": "CENSORED",
+     "failedGates": []
+    }
+   ],
+   "doneInsideDelay": {
+    "n": 5,
+    "median": 20,
+    "min": 18,
+    "max": 21
+   }
+  },
+  "F-PERSTEP-DATABASE-R4|Kafka": {
+   "runs": 5,
+   "notQualified": [],
+   "doneInsideDelay": {
+    "n": 5,
+    "median": 34,
+    "min": 34,
+    "max": 37
+   }
+  },
+  "G-PROVIDER500-NOFAULT-R4|Kafka": {
+   "runs": 5,
+   "notQualified": [],
+   "medianMs": {
+    "n": 5,
+    "median": 3658,
+    "min": 3350,
+    "max": 4046.5
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 6363.3,
+    "min": 5284,
+    "max": 7192
+   },
+   "stepMedianMs": [
+    {
+     "to": "STATE_TRANSITION:VALIDATED",
+     "n": 5,
+     "median": 508,
+     "min": 446,
+     "max": 573
+    },
+    {
+     "to": "STATE_TRANSITION:PREPARED",
+     "n": 5,
+     "median": 793,
+     "min": 711,
+     "max": 862
+    },
+    {
+     "to": "PROVIDER_ATTEMPT",
+     "n": 5,
+     "median": 1431,
+     "min": 1324,
+     "max": 1518
+    },
+    {
+     "to": "TERMINAL_STATE",
+     "n": 5,
+     "median": 667,
+     "min": 612,
+     "max": 787
+    },
+    {
+     "to": "COMMIT_CONFIRMED",
+     "n": 5,
+     "median": 1,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "G-PROVIDER500-NOFAULT-R4|REST": {
+   "runs": 5,
+   "notQualified": [],
+   "medianMs": {
+    "n": 5,
+    "median": 472,
+    "min": 461,
+    "max": 494
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 1046.2,
+    "min": 1018.8,
+    "max": 1091.8
+   },
+   "stepMedianMs": [
+    {
+     "to": "STATE_TRANSITION:VALIDATED",
+     "n": 5,
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    {
+     "to": "STATE_TRANSITION:PREPARED",
+     "n": 5,
+     "median": 3,
+     "min": 3,
+     "max": 3
+    },
+    {
+     "to": "PROVIDER_ATTEMPT",
+     "n": 5,
+     "median": 454,
+     "min": 446,
+     "max": 474
+    },
+    {
+     "to": "TERMINAL_STATE",
+     "n": 5,
+     "median": 6,
+     "min": 6,
+     "max": 6
+    },
+    {
+     "to": "COMMIT_CONFIRMED",
+     "n": 5,
+     "median": 1,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "G-PROVIDER500-OLDEST-NOFAULT-R4|Kafka": {
+   "runs": 5,
+   "notQualified": [],
+   "medianMs": {
+    "n": 5,
+    "median": 1323,
+    "min": 1235,
+    "max": 1397
+   },
+   "p95Ms": {
+    "n": 5,
+    "median": 2753.6,
+    "min": 2622.2,
+    "max": 3237.8
+   },
+   "stepMedianMs": [
+    {
+     "to": "STATE_TRANSITION:VALIDATED",
+     "n": 5,
+     "median": 7,
+     "min": 7,
+     "max": 8
+    },
+    {
+     "to": "STATE_TRANSITION:PREPARED",
+     "n": 5,
+     "median": 33,
+     "min": 31,
+     "max": 33
+    },
+    {
+     "to": "PROVIDER_ATTEMPT",
+     "n": 5,
+     "median": 1250,
+     "min": 1151,
+     "max": 1327
+    },
+    {
+     "to": "TERMINAL_STATE",
+     "n": 5,
+     "median": 35,
+     "min": 34,
+     "max": 36
+    },
+    {
+     "to": "COMMIT_CONFIRMED",
+     "n": 5,
+     "median": 1,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "H-REBALANCE10-APPKILL-R4|Kafka": {
+   "runs": 5,
+   "notQualified": [],
+   "rejoinMs": {
+    "n": 5,
+    "median": 10016,
+    "min": 10010,
+    "max": 10021
+   },
+   "clientOutageSeconds": {
+    "n": 5,
+    "median": 41.5,
+    "min": 41.5,
+    "max": 41.8
+   },
+   "failedRequests": {
+    "n": 5,
+    "median": 167,
+    "min": 167,
+    "max": 168
+   }
+  },
+  "H-REBALANCE60-APPKILL-R4|Kafka": {
+   "runs": 5,
+   "notQualified": [
+    {
+     "runId": "CAMP-H-REBALANCE60-APPKILL-R4-K-04",
+     "status": "INVALID",
+     "failedGates": [
+      "architectureIsolated"
+     ]
+    }
+   ],
+   "rejoinMs": {
+    "n": 5,
+    "median": 60029,
+    "min": 60027,
+    "max": 60034
+   },
+   "clientOutageSeconds": {
+    "n": 5,
+    "median": 91.5,
+    "min": 91.5,
+    "max": 91.5
+   },
+   "failedRequests": {
+    "n": 5,
+    "median": 367,
+    "min": 367,
+    "max": 367
+   }
+  }
+ },
+ "campaign207": {
+  "hodgesLehmann": [
+   {
+    "cell": "A-NOFAULT-R8",
+    "metric": "medianMs",
+    "unit": "(Kafka - REST) / REST",
+    "pairs": 10,
+    "estimate": 1.9118,
+    "interval": [
+     1.8235,
+     1.9898
+    ],
+    "coverage": 0.9512,
+    "signTestP": 0.001953125,
+    "holmP": 0.009765625
+   },
+   {
+    "cell": "A-NOFAULT-R8",
+    "metric": "p95Ms",
+    "unit": "(Kafka - REST) / REST",
+    "pairs": 10,
+    "estimate": 1.9522,
+    "interval": [
+     1.8364,
+     2.052
+    ],
+    "coverage": 0.9512,
+    "signTestP": 0.001953125,
+    "holmP": 0.009765625
+   },
+   {
+    "cell": "A-DATABASE-R4",
+    "metric": "doneExactInterval",
+    "unit": "(Kafka - REST) / REST",
+    "pairs": 10,
+    "estimate": -0.8014,
+    "interval": [
+     -0.8219,
+     -0.7808
+    ],
+    "coverage": 0.9512,
+    "signTestP": 0.001953125,
+    "holmP": 0.009765625
+   },
+   {
+    "cell": "A-ADAPTER-R4",
+    "metric": "doneExactInterval",
+    "unit": "Kafka - REST",
+    "pairs": 10,
+    "estimate": 0,
+    "interval": [
+     -1.5,
+     0
+    ],
+    "coverage": 0.9512,
+    "signTestP": 0.5,
+    "holmP": 0.5
+   },
+   {
+    "cell": "C-WORKERS8-DATABASE-R4",
+    "metric": "doneExactInterval",
+    "unit": "(Kafka - REST) / REST",
+    "pairs": 10,
+    "estimate": -0.7531,
+    "interval": [
+     -0.773,
+     -0.7324
+    ],
+    "coverage": 0.9512,
+    "signTestP": 0.001953125,
+    "holmP": 0.009765625
+   }
+  ],
+  "qualifiedPairsOnly": [
+   {
+    "cell": "A-NOFAULT-R8",
+    "metric": "medianMs",
+    "unit": "(Kafka - REST) / REST",
+    "pairs": 10,
+    "estimate": 1.9118,
+    "interval": [
+     1.8235,
+     1.9898
+    ],
+    "coverage": 0.9512,
+    "signTestP": 0.001953125,
+    "holmP": 0.009765625
+   },
+   {
+    "cell": "A-NOFAULT-R8",
+    "metric": "p95Ms",
+    "unit": "(Kafka - REST) / REST",
+    "pairs": 10,
+    "estimate": 1.9522,
+    "interval": [
+     1.8364,
+     2.052
+    ],
+    "coverage": 0.9512,
+    "signTestP": 0.001953125,
+    "holmP": 0.009765625
+   },
+   {
+    "cell": "A-DATABASE-R4",
+    "metric": "doneExactInterval",
+    "unit": "(Kafka - REST) / REST",
+    "pairs": 10,
+    "estimate": -0.8014,
+    "interval": [
+     -0.8219,
+     -0.7808
+    ],
+    "coverage": 0.9512,
+    "signTestP": 0.001953125,
+    "holmP": 0.009765625
+   },
+   {
+    "cell": "A-ADAPTER-R4",
+    "metric": "doneExactInterval",
+    "unit": "Kafka - REST",
+    "pairs": 9,
+    "estimate": 0,
+    "interval": [
+     -1.5,
+     0
+    ],
+    "coverage": 0.9609,
+    "signTestP": 0.5,
+    "holmP": 0.5
+   },
+   {
+    "cell": "C-WORKERS8-DATABASE-R4",
+    "metric": "doneExactInterval",
+    "unit": "(Kafka - REST) / REST",
+    "pairs": 10,
+    "estimate": -0.7531,
+    "interval": [
+     -0.773,
+     -0.7324
+    ],
+    "coverage": 0.9512,
+    "signTestP": 0.001953125,
+    "holmP": 0.009765625
+   }
+  ],
+  "nonQualifiedGroups": {
+   "A-ADAPTER-R4|Kafka|CENSORED": [
+    {
+     "runId": "CAMP-A-ADAPTER-R4-K-10",
+     "failedGates": [],
+     "pendingAfterDrain": 0
+    }
+   ],
+   "E-APPKILL-R4|REST|INVALID": [
+    {
+     "runId": "CAMP-E-APPKILL-R4-R-01",
+     "failedGates": [
+      "architectureIsolated"
+     ],
+     "pendingAfterDrain": 0
+    },
+    {
+     "runId": "CAMP-E-APPKILL-R4-R-02",
+     "failedGates": [
+      "architectureIsolated"
+     ],
+     "pendingAfterDrain": 0
+    }
+   ],
+   "E-BROKER-R4|Kafka|CENSORED": [
+    {
+     "runId": "CAMP-E-BROKER-R4-K-02",
+     "failedGates": [],
+     "pendingAfterDrain": 1
+    },
+    {
+     "runId": "CAMP-E-BROKER-R4-K-03",
+     "failedGates": [],
+     "pendingAfterDrain": 1
+    },
+    {
+     "runId": "CAMP-E-BROKER-R4-K-05",
+     "failedGates": [],
+     "pendingAfterDrain": 1
+    },
+    {
+     "runId": "CAMP-E-BROKER-R4-K-07",
+     "failedGates": [],
+     "pendingAfterDrain": 1
+    },
+    {
+     "runId": "CAMP-E-BROKER-R4-K-10",
+     "failedGates": [],
+     "pendingAfterDrain": 1
+    }
+   ],
+   "E-PGRESTART-R4|Kafka|INVALID": [
+    {
+     "runId": "CAMP-E-PGRESTART-R4-K-01",
+     "failedGates": [
+      "offeredLoadDelivered"
+     ],
+     "pendingAfterDrain": 0
+    },
+    {
+     "runId": "CAMP-E-PGRESTART-R4-K-05",
+     "failedGates": [
+      "offeredLoadDelivered"
+     ],
+     "pendingAfterDrain": 0
+    },
+    {
+     "runId": "CAMP-E-PGRESTART-R4-K-06",
+     "failedGates": [
+      "offeredLoadDelivered"
+     ],
+     "pendingAfterDrain": 0
+    },
+    {
+     "runId": "CAMP-E-PGRESTART-R4-K-07",
+     "failedGates": [
+      "offeredLoadDelivered"
+     ],
+     "pendingAfterDrain": 0
+    },
+    {
+     "runId": "CAMP-E-PGRESTART-R4-K-09",
+     "failedGates": [
+      "offeredLoadDelivered"
+     ],
+     "pendingAfterDrain": 0
+    }
+   ],
+   "E-PGRESTART-R4|REST|INVALID": [
+    {
+     "runId": "CAMP-E-PGRESTART-R4-R-02",
+     "failedGates": [
+      "offeredLoadDelivered"
+     ],
+     "pendingAfterDrain": 0
+    },
+    {
+     "runId": "CAMP-E-PGRESTART-R4-R-09",
+     "failedGates": [
+      "offeredLoadDelivered"
+     ],
+     "pendingAfterDrain": 0
+    }
+   ]
+  }
+ }
+}

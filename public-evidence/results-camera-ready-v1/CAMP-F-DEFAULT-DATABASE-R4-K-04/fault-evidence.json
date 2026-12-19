@@ -1,0 +1,9 @@
+{
+  "scenario": "database-delay",
+  "scheduledAtMeasurementSecond": 240,
+  "requestedAt": "2026-12-19T06:16:30.839Z",
+  "injectedAt": "2026-12-19T06:16:30.974Z",
+  "clearedAt": "2026-12-19T06:17:31.115Z",
+  "completed": true,
+  "timingDefinition": "controller observation of toxic-add and toxic-remove command acknowledgements"
+}

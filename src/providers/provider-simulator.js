@@ -4,9 +4,21 @@ import path from 'node:path';
 
 const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 
+// Log-normal delay with the given mean. It depends only on the seed and the
+// workload position, so REST and Kafka get the same delay for the same transfer.
+export function variableDelayMs({ meanMs, sigma, capMs = 3000, seed, clientReference }) {
+  const position = String(clientReference).match(/[a-z]+-\d+$/i)?.[0] ?? String(clientReference);
+  const bytes = createHash('sha256').update(`${seed}:${position}`).digest();
+  const u1 = (bytes.readUInt32BE(0) + 1) / (2 ** 32 + 1), u2 = bytes.readUInt32BE(4) / 2 ** 32;
+  const normal = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+  return Math.min(capMs, Math.round(meanMs * Math.exp(sigma * normal - sigma ** 2 / 2)));
+}
+
 export class ProviderSimulator {
-  constructor({ delayMs = 0, idFactory = randomUUID, journalPath = null } = {}) {
+  constructor({ delayMs = 0, delaySigma = 0, delaySeed = '', idFactory = randomUUID, journalPath = null } = {}) {
     this.delayMs = delayMs;
+    this.delaySigma = delaySigma;
+    this.delaySeed = delaySeed;
     this.idFactory = idFactory;
     this.available = true;
     this.calls = [];
@@ -33,7 +45,8 @@ export class ProviderSimulator {
     }
 
     if (this.delayMs > 0) {
-      await wait(this.delayMs);
+      await wait(this.delaySigma > 0 ? variableDelayMs({ meanMs: this.delayMs, sigma: this.delaySigma, seed: this.delaySeed,
+        clientReference: request.clientReference ?? request.transferReference }) : this.delayMs);
     }
 
     const shouldDecline = String(request.clientReference ?? request.transferReference)

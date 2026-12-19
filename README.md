@@ -4,18 +4,20 @@
 
 A controlled synthetic benchmark comparing **REST orchestration** with **Kafka choreography** behind one asynchronous person-to-person (P2P) mobile-money transfer API. Both implementations expose the same API, use the same PostgreSQL ledger, the same provider adapters and the same k6 workload; only the internal coordination changes. Every transfer is timed from the moment the API receives it to the moment the database confirms its final commit, and only transfers that completed, were not duplicated and left the ledger balanced are counted.
 
-This is the **public derivative** of a private research archive. It contains the complete source code, the first study's paper draft and figures, and a redacted, analysis-sufficient export of the run evidence for two studies. See "What was redacted" below.
+This is the **public derivative** of a private research archive. It contains the complete source code, the first study's paper draft and figures, and a redacted, analysis-sufficient export of the run evidence for three sets of runs. See "What was redacted" below.
 
 | Study | Runs | Evidence | Analysis |
 |---|---|---|---|
 | Exploratory study | 16 qualified runs, one per condition | eight `public-evidence/results-*` roots | `.research/exploratory-paper-v1/` |
 | Replicated campaign | 207 runs on one frozen build: ten order-balanced pairs for no fault, adapter outage, database delay and database delay with eight workers, plus an outbox polling sweep, a batched-dispatch test, a load ladder from 8 to 256 operations/s, and four crash faults (application kill, database disconnection, database restart, broker kill) | `public-evidence/results-revision-campaign-v2`, `public-evidence/results-revision-extension-v1` | `.research/revision-v2/` |
+| Camera-ready tests | 50 runs on a later build: Kafka step priority under a database delay, a slow provider, and the Kafka rebalance timeout after an application kill | `public-evidence/results-camera-ready-v1`, `public-evidence/results-camera-ready-followup-v1` | `.research/camera-ready/` |
 
-- Paper draft: `docs/REST_Kafka_Exploratory_Findings_Draft.docx` (Markdown companion in `.research/exploratory-paper-v1/manuscript.md`)
+- First study's paper draft (September 2026, kept unchanged): `docs/REST_Kafka_Exploratory_Findings_Draft.docx` (Markdown companion in `.research/exploratory-paper-v1/manuscript.md`)
 - Analysis package: `.research/exploratory-paper-v1/` (`analysis.json`, figures, revision notes)
-- Evidence: `public-evidence/` (both studies, plus `EXPORT-MANIFEST.json`)
+- Evidence: `public-evidence/` (all runs, plus `EXPORT-MANIFEST.json`)
 - Replicated campaign analysis: `.research/revision-v2/` (`campaign-analysis.json`, `campaign-runs.csv`, predictions written before the campaign in `PREDICTIONS.md`)
 - Replicated campaign guide: `docs/REPLICATED_CAMPAIGN.md` (design, faults, run files, how to recompute)
+- Camera-ready tests: `docs/CAMERA_READY_TESTS.md` (design, results, how to recompute) and `.research/camera-ready/` (`summary.json`, predictions written before the runs)
 - Technical guide: `docs/TECHNICAL_GUIDE.md`
 
 ## Reproduce the paper's numbers
@@ -44,6 +46,15 @@ node scripts/analyze-campaign.mjs public-evidence/results-revision-campaign-v2 p
 ```
 
 This rebuilds `.research/revision-v2/campaign-analysis.json` and `campaign-runs.csv` from the exported runs: paired contrasts with bootstrap intervals and Holm-adjusted sign tests, completions inside each fault interval, recovery at 1 s resolution, per-service CPU and memory, and the drift and battery checks. The release build checks that the result matches the private analysis exactly. The figure scripts are in `scripts/figures/` (Python with matplotlib). Each campaign root's `freeze.json` records the SHA-256 of the source the runs used, and `source-snapshot-application.tar.gz` holds that application code. Later changes to this repository, such as the Swagger page, are not part of it.
+
+## Reproduce the camera-ready tests' numbers
+
+```sh
+npm ci
+node scripts/analyze-camera-ready.mjs public-evidence/results-camera-ready-v1 public-evidence/results-camera-ready-followup-v1
+```
+
+This rebuilds `.research/camera-ready/summary.json`, `campaign-analysis.json` and `campaign-runs.csv`.
 
 ## Try the API in a browser (Swagger UI)
 

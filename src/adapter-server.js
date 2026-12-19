@@ -6,7 +6,8 @@ import { ProviderAdapterRouter } from './adapters/provider-adapter.js';
 import { ProviderSimulator } from './providers/provider-simulator.js';
 
 const port = Number(process.env.ADAPTER_PORT ?? 8095);
-const provider = new ProviderSimulator({ delayMs: Number(process.env.PROVIDER_DELAY_MS ?? 25), journalPath: process.env.PROVIDER_JOURNAL_PATH ?? null });
+const delay = { delayMs: Number(process.env.PROVIDER_DELAY_MS ?? 25), delaySigma: Number(process.env.PROVIDER_DELAY_SIGMA ?? 0), delaySeed: process.env.PROVIDER_DELAY_SEED ?? '' };
+const provider = new ProviderSimulator({ ...delay, journalPath: process.env.PROVIDER_JOURNAL_PATH ?? null });
 const boundary = new InProcessAdapterBoundary({
   adapterRouter: new ProviderAdapterRouter([new ProfileAAdapter(), new ProfileBAdapter()]),
   provider
@@ -26,7 +27,7 @@ function sendJson(response, status, body) {
 const server = http.createServer(async (request, response) => {
   try {
     if (request.method === 'GET' && request.url === '/health') {
-      return sendJson(response, 200, { status: 'UP', service: 'common-adapter' });
+      return sendJson(response, 200, { status: 'UP', service: 'common-adapter', ...delay });
     }
     if (request.method === 'POST' && request.url === '/v1/provider-transfers') {
       return sendJson(response, 200, await boundary.execute(await readJson(request)));

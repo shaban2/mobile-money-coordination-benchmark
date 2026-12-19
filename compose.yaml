@@ -85,6 +85,8 @@ services:
       KAFKA_BROKERS: redpanda:9092
       OUTBOX_POLL_MS: '${OUTBOX_POLL_MS:-50}'
       OUTBOX_DISPATCH_MODE: '${OUTBOX_DISPATCH_MODE:-serial}'
+      SCHEDULING_MODE: '${SCHEDULING_MODE:-shared}'
+      KAFKA_REBALANCE_TIMEOUT_MS: '${KAFKA_REBALANCE_TIMEOUT_MS:-60000}'
       EVENT_NAMESPACE: '${EVENT_NAMESPACE:-kafka-async-v2}'
       EXPERIMENT_CONDITION: K-A
 
@@ -163,7 +165,9 @@ services:
     command: ['node', 'src/adapter-server.js']
     environment:
       ADAPTER_PORT: 8095
-      PROVIDER_DELAY_MS: 25
+      PROVIDER_DELAY_MS: '${PROVIDER_DELAY_MS:-25}'
+      PROVIDER_DELAY_SIGMA: '${PROVIDER_DELAY_SIGMA:-0}'
+      PROVIDER_DELAY_SEED: '${PROVIDER_DELAY_SEED:-}'
       PROVIDER_JOURNAL_PATH: /provider-data/effects.jsonl
     volumes:
       - provider_data:/provider-data

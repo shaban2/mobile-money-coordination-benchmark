@@ -1,0 +1,10 @@
+{
+  "scenario": "app-kill",
+  "scheduledAtMeasurementSecond": 240,
+  "requestedAt": "2026-12-19T05:17:33.547Z",
+  "injectedAt": "2026-12-19T05:17:33.897Z",
+  "clearedAt": "2026-12-19T05:18:15.653Z",
+  "completed": true,
+  "timingDefinition": "SIGKILL acknowledgement to application health readiness",
+  "restartedByPolicyDuringFault": false
+}

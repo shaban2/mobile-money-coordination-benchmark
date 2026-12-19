@@ -25,6 +25,7 @@
 | Crash faults (application kill, database disconnection, database restart, broker kill) | `src/experiment/fault-catalog.js`, `scripts/service-fault-controller.mjs` | `fault-catalog.test.js`; `fault-evidence.json` per run |
 | Outbox polling, dispatch mode and worker count | `OUTBOX_POLL_MS`, `OUTBOX_DISPATCH_MODE`, `WORKER_CONCURRENCY` in `src/system.js`, `src/infrastructure/outbox-dispatcher.js` | `outbox-dispatch-modes.test.js` |
 | Campaign analysis | `scripts/analyze-campaign.mjs` | `.research/revision-v2/campaign-analysis.json`; recomputed exactly from the public export |
+| Step priority, provider delay and rebalance timeout | `SCHEDULING_MODE`, `PROVIDER_DELAY_MS`, `KAFKA_REBALANCE_TIMEOUT_MS`; `src/infrastructure/step-gate.js`, `src/providers/provider-simulator.js` | `camera-ready.test.js`; `.research/camera-ready/summary.json` from `scripts/analyze-camera-ready.mjs` |
 | Interactive API documentation | `src/http/api-docs.js`, `contracts/openapi.yaml` | `api-docs.test.js` |
 
 ## Standards boundary

@@ -39,6 +39,8 @@ export function createSystem({
   recoveryIntervalMs = 1000,
   outboxPollIntervalMs = 50,
   outboxDispatchMode = 'serial',
+  schedulingMode = 'shared',
+  kafkaRebalanceTimeoutMs = 60_000,
   diagnosticsEnabled = false,
   databaseDiagnosticsEnabled = false
 } = {}) {
@@ -74,7 +76,9 @@ export function createSystem({
         brokers: kafkaBrokers,
         namespace: eventNamespace,
         deduplicator: persistence,
-        concurrency: workerConcurrency
+        concurrency: workerConcurrency,
+        schedulingMode,
+        rebalanceTimeoutMs: kafkaRebalanceTimeoutMs
       })
     : new InMemoryEventBus();
   const metrics = new Metrics();
@@ -131,7 +135,7 @@ export function createSystem({
       workflowTimeoutMs,
       callbackMaxAttempts,
       callbackRetryDelayMs,
-      workerConcurrency, recoveryIntervalMs, outboxPollIntervalMs, outboxDispatchMode,
+      workerConcurrency, recoveryIntervalMs, outboxPollIntervalMs, outboxDispatchMode, schedulingMode, kafkaRebalanceTimeoutMs,
       diagnosticsEnabled, databaseDiagnosticsEnabled
     },
     application,

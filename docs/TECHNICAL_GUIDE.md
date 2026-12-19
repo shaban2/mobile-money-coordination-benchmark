@@ -18,6 +18,8 @@ The REST label does not mean that every internal workflow stage is an HTTP micro
 
 **Replicated campaign (November 2026, current).** 207 runs on one frozen build, in `results-revision-campaign-v2` (181 runs) and `results-revision-extension-v1` (26 runs). The main conditions (no fault, adapter outage, database delay, database delay with eight workers) are ten order-balanced REST/Kafka pairs each. Smaller blocks test outbox polling, batched dispatch, a load ladder from 8 to 256 operations/s and four crash faults. 191 runs qualified, 6 were censored, 9 were invalid and 1 failed during setup and was rerun. No run had a failed transfer, a duplicate or a ledger violation. The runner is `scripts/campaign.mjs`, the analysis is `scripts/analyze-campaign.mjs`, and the full description is [REPLICATED_CAMPAIGN.md](REPLICATED_CAMPAIGN.md).
 
+**Camera-ready tests (December 2026).** 50 runs on a later build, in `results-camera-ready-v1` (45) and `results-camera-ready-followup-v1` (5). They test step priority, a slower provider and the rebalance timeout. Described in [CAMERA_READY_TESTS.md](CAMERA_READY_TESTS.md).
+
 **Exploratory study (September 2026).** The table below is the earlier study, which shaped the campaign and is not pooled with it.
 
 | Evidence root | Pair and timing | What it supports |

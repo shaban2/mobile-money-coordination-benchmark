@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "kind": "REVISION_CAMPAIGN",
+  "protocolId": "camera-ready-followup-v1",
+  "expectedRunCount": 5,
+  "runs": [
+    {
+      "conditionId": "K-A",
+      "composeProfile": "kafka-async",
+      "gatewayPort": 8184,
+      "apiPort": 8084,
+      "runId": "CAMP-G-PROVIDER500-OLDEST-NOFAULT-R4-K-04",
+      "block": "CAMPAIGN",
+      "studyBlock": "G",
+      "cell": "G-PROVIDER500-OLDEST-NOFAULT-R4",
+      "phase": "screening",
+      "offeredRate": 4,
+      "offeredLoadPercent": null,
+      "repetition": 4,
+      "executionBlock": "G-FOLLOWUP-4",
+      "networkProfile": "standard",
+      "faultScenario": "none",
+      "randomSeed": "lubanga-camera-ready-v1:G-PROVIDER:4",
+      "timing": {
+        "warmupDuration": "2m",
+        "measurementDuration": "4m"
+      },
+      "variant": {
+        "outboxPollMs": 50,
+        "outboxDispatchMode": "serial",
+        "workerConcurrency": 4,
+        "providerDelayMs": 500,
+        "providerDelaySigma": 0.5,
+        "schedulingMode": "oldest-first"
+      },
+      "sequence": 1
+    },
+    {
+      "conditionId": "K-A",
+      "composeProfile": "kafka-async",
+      "gatewayPort": 8184,
+      "apiPort": 8084,
+      "runId": "CAMP-G-PROVIDER500-OLDEST-NOFAULT-R4-K-01",
+      "block": "CAMPAIGN",
+      "studyBlock": "G",
+      "cell": "G-PROVIDER500-OLDEST-NOFAULT-R4",
+      "phase": "screening",
+      "offeredRate": 4,
+      "offeredLoadPercent": null,
+      "repetition": 1,
+      "executionBlock": "G-FOLLOWUP-1",
+      "networkProfile": "standard",
+      "faultScenario": "none",
+      "randomSeed": "lubanga-camera-ready-v1:G-PROVIDER:1",
+      "timing": {
+        "warmupDuration": "2m",
+        "measurementDuration": "4m"
+      },
+      "variant": {
+        "outboxPollMs": 50,
+        "outboxDispatchMode": "serial",
+        "workerConcurrency": 4,
+        "providerDelayMs": 500,
+        "providerDelaySigma": 0.5,
+        "schedulingMode": "oldest-first"
+      },
+      "sequence": 2
+    },
+    {
+      "conditionId": "K-A",
+      "composeProfile": "kafka-async",
+      "gatewayPort": 8184,
+      "apiPort": 8084,
+      "runId": "CAMP-G-PROVIDER500-OLDEST-NOFAULT-R4-K-02",
+      "block": "CAMPAIGN",
+      "studyBlock": "G",
+      "cell": "G-PROVIDER500-OLDEST-NOFAULT-R4",
+      "phase": "screening",
+      "offeredRate": 4,
+      "offeredLoadPercent": null,
+      "repetition": 2,
+      "executionBlock": "G-FOLLOWUP-2",
+      "networkProfile": "standard",
+      "faultScenario": "none",
+      "randomSeed": "lubanga-camera-ready-v1:G-PROVIDER:2",
+      "timing": {
+        "warmupDuration": "2m",
+        "measurementDuration": "4m"
+      },
+      "variant": {
+        "outboxPollMs": 50,
+        "outboxDispatchMode": "serial",
+        "workerConcurrency": 4,
+        "providerDelayMs": 500,
+        "providerDelaySigma": 0.5,
+        "schedulingMode": "oldest-first"
+      },
+      "sequence": 3
+    },
+    {
+      "conditionId": "K-A",
+      "composeProfile": "kafka-async",
+      "gatewayPort": 8184,
+      "apiPort": 8084,
+      "runId": "CAMP-G-PROVIDER500-OLDEST-NOFAULT-R4-K-03",
+      "block": "CAMPAIGN",
+      "studyBlock": "G",
+      "cell": "G-PROVIDER500-OLDEST-NOFAULT-R4",
+      "phase": "screening",
+      "offeredRate": 4,
+      "offeredLoadPercent": null,
+      "repetition": 3,
+      "executionBlock": "G-FOLLOWUP-3",
+      "networkProfile": "standard",
+      "faultScenario": "none",
+      "randomSeed": "lubanga-camera-ready-v1:G-PROVIDER:3",
+      "timing": {
+        "warmupDuration": "2m",
+        "measurementDuration": "4m"
+      },
+      "variant": {
+        "outboxPollMs": 50,
+        "outboxDispatchMode": "serial",
+        "workerConcurrency": 4,
+        "providerDelayMs": 500,
+        "providerDelaySigma": 0.5,
+        "schedulingMode": "oldest-first"
+      },
+      "sequence": 4
+    },
+    {
+      "conditionId": "K-A",
+      "composeProfile": "kafka-async",
+      "gatewayPort": 8184,
+      "apiPort": 8084,
+      "runId": "CAMP-G-PROVIDER500-OLDEST-NOFAULT-R4-K-05",
+      "block": "CAMPAIGN",
+      "studyBlock": "G",
+      "cell": "G-PROVIDER500-OLDEST-NOFAULT-R4",
+      "phase": "screening",
+      "offeredRate": 4,
+      "offeredLoadPercent": null,
+      "repetition": 5,
+      "executionBlock": "G-FOLLOWUP-5",
+      "networkProfile": "standard",
+      "faultScenario": "none",
+      "randomSeed": "lubanga-camera-ready-v1:G-PROVIDER:5",
+      "timing": {
+        "warmupDuration": "2m",
+        "measurementDuration": "4m"
+      },
+      "variant": {
+        "outboxPollMs": 50,
+        "outboxDispatchMode": "serial",
+        "workerConcurrency": 4,
+        "providerDelayMs": 500,
+        "providerDelaySigma": 0.5,
+        "schedulingMode": "oldest-first"
+      },
+      "sequence": 5
+    }
+  ]
+}

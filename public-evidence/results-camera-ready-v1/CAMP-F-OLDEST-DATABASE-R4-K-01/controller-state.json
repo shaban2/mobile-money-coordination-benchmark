@@ -1,0 +1,39 @@
+{
+  "currentStatus": "CENSORED",
+  "events": [
+    {
+      "status": "STAGING",
+      "occurredAt": "2026-12-19T01:07:30.572Z"
+    },
+    {
+      "status": "WARMUP",
+      "occurredAt": "2026-12-19T01:07:45.816Z"
+    },
+    {
+      "status": "STARTING_LOAD",
+      "occurredAt": "2026-12-19T01:12:46.749Z",
+      "offeredRate": 4
+    },
+    {
+      "status": "MEASUREMENT",
+      "occurredAt": "2026-12-19T01:12:47.355Z",
+      "measurementStartedAt": "2026-12-19T01:12:47.132Z"
+    },
+    {
+      "status": "DRAINING",
+      "occurredAt": "2026-12-19T01:22:49.773Z"
+    },
+    {
+      "status": "OBSERVATION_ENDED",
+      "occurredAt": "2026-12-19T01:22:49.790Z"
+    },
+    {
+      "status": "QUALIFYING",
+      "occurredAt": "2026-12-19T01:22:50.793Z"
+    },
+    {
+      "status": "CENSORED",
+      "occurredAt": "2026-12-19T01:22:50.907Z"
+    }
+  ]
+}

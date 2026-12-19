@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
+import { StepGate } from './step-gate.js';
 
 const require = createRequire(import.meta.url);
 
@@ -10,6 +11,8 @@ export class KafkaEventBus {
     namespace = 'default',
     deduplicator = null,
     concurrency = 4,
+    schedulingMode = 'shared',
+    rebalanceTimeoutMs = 60_000,
     kafkaFactory = null
   } = {}) {
     this.brokers = brokers;
@@ -17,12 +20,14 @@ export class KafkaEventBus {
     this.namespace = namespace;
     this.deduplicator = deduplicator;
     this.concurrency = concurrency;
+    this.rebalanceTimeoutMs = rebalanceTimeoutMs;
+    this.gate = schedulingMode === 'shared' ? null : new StepGate({ mode: schedulingMode, limit: concurrency });
     this.kafkaFactory = kafkaFactory;
     this.handlers = new Map();
     this.events = [];
     this.kafka = null;
     this.producer = null;
-    this.consumer = null;
+    this.consumers = [];
   }
 
   subscribe(topic, handler) {
@@ -35,10 +40,6 @@ export class KafkaEventBus {
     const Kafka = this.kafkaFactory ?? require('kafkajs').Kafka;
     this.kafka = new Kafka({ clientId: this.clientId, brokers: this.brokers });
     this.producer = this.kafka.producer({ allowAutoTopicCreation: false });
-    this.consumer = this.kafka.consumer({
-      groupId: `${this.clientId}-${this.namespace}-workflow`,
-      sessionTimeout: 120_000
-    });
     const admin = this.kafka.admin();
     await admin.connect();
     await admin.createTopics({
@@ -51,24 +52,48 @@ export class KafkaEventBus {
     });
     await admin.disconnect();
     await this.producer.connect();
-    await this.consumer.connect();
-    for (const topic of this.handlers.keys()) {
-      await this.consumer.subscribe({ topic: this.physicalTopic(topic), fromBeginning: false });
+    // KafkaJS fetches again only after every event of the last fetch is done, so
+    // with one consumer a later step stays invisible until the round ends. The
+    // gated variants use one consumer per topic, and the gate limits the work.
+    const topics = [...this.handlers.keys()];
+    const groups = this.gate ? topics.map((topic) => ({ suffix: `-${topic}`, topics: [topic] })) : [{ suffix: '', topics }];
+    await Promise.all(groups.map((group) => this.startConsumer(group)));
+  }
+
+  async startConsumer({ suffix, topics }) {
+    const consumer = this.kafka.consumer({
+      groupId: `${this.clientId}-${this.namespace}-workflow${suffix}`,
+      sessionTimeout: 120_000,
+      rebalanceTimeout: this.rebalanceTimeoutMs
+    });
+    this.consumers.push(consumer);
+    await consumer.connect();
+    for (const topic of topics) {
+      await consumer.subscribe({ topic: this.physicalTopic(topic), fromBeginning: false });
     }
-    await this.consumer.run({
+    await consumer.run({
       partitionsConsumedConcurrently: this.concurrency,
       eachMessage: async ({ topic, message, heartbeat = async () => {} }) => {
         const payload = JSON.parse(message.value.toString('utf8'));
         const logicalTopic = topic.slice(`${this.namespace}.`.length);
-        if (this.deduplicator && payload.eventId) {
-          if (await this.deduplicator.isInboxProcessed(payload.eventId)) return;
-        }
+        if (!this.gate) return this.handle(logicalTopic, payload, heartbeat);
+        // Waiting events keep the session alive but do no database work.
         const timer = setInterval(() => heartbeat().catch(() => {}), 3000);
         try {
-          for (const handler of this.handlers.get(logicalTopic) ?? []) await handler(payload, { eventId: payload.eventId, topic: logicalTopic, payload });
+          await this.gate.run({ topic: logicalTopic, timestamp: message.timestamp }, () => this.handle(logicalTopic, payload, heartbeat));
         } finally { clearInterval(timer); }
       }
     });
+  }
+
+  async handle(logicalTopic, payload, heartbeat) {
+    if (this.deduplicator && payload.eventId) {
+      if (await this.deduplicator.isInboxProcessed(payload.eventId)) return;
+    }
+    const timer = setInterval(() => heartbeat().catch(() => {}), 3000);
+    try {
+      for (const handler of this.handlers.get(logicalTopic) ?? []) await handler(payload, { eventId: payload.eventId, topic: logicalTopic, payload });
+    } finally { clearInterval(timer); }
   }
 
   async publish(topic, payload) {
@@ -82,7 +107,7 @@ export class KafkaEventBus {
   }
 
   async stop() {
-    await this.consumer?.disconnect();
+    await Promise.all(this.consumers.map((consumer) => consumer.disconnect()));
     await this.producer?.disconnect();
   }
 

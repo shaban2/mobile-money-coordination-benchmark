@@ -1,18 +1,20 @@
 #!/usr/bin/env node
 // node scripts/campaign.mjs freeze <root> [--pilot]    build images and record identity
+// node scripts/campaign.mjs freeze <root> --camera-ready [--pilot]   the 45 camera-ready tests
 // node scripts/campaign.mjs run <root> [--allow-competing]  run or resume the schedule
 import { spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, statfsSync, writeFileSync } from 'node:fs';
 import { cpus, hostname, loadavg, totalmem } from 'node:os';
 import path from 'node:path';
-import { buildCampaign, buildPilot, environmentFor, ladderSaturated, ladderSkip } from '../src/experiment/campaign.js';
+import { buildCameraReady, buildCameraReadyPilot, buildCampaign, buildPilot, environmentFor, ladderSaturated, ladderSkip } from '../src/experiment/campaign.js';
 import { inspectProject } from '../src/experiment/compose-lifecycle.js';
 import { fileHash, sourceSnapshotSha256 } from '../src/experiment/provenance.js';
 
 const [mode, rootArgument, ...flags] = process.argv.slice(2);
 const root = path.resolve(rootArgument ?? 'results-revision-campaign-v2');
 const project = 'lubanga-coordination-revision';
-const seed = 'lubanga-revision-v2';
+const cameraReady = flags.includes('--camera-ready');
+const seed = cameraReady ? 'lubanga-camera-ready-v1' : 'lubanga-revision-v2';
 const minimumFreeDiskGiB = 8;
 const maximumConsecutiveFailures = 3;
 const baseEnvironment = { POSTGRES_PORT: '25432', APP_CPUS: '2', APP_MEMORY: '1g' };
@@ -44,7 +46,8 @@ function freeze() {
   json('frozen-compose.json', overrides);
   const skipped = flags.find((f) => f.startsWith('--skip='))?.split('=')[1]?.split(',') ?? [];
   if (skipped.length && !flags.includes('--pilot')) throw new Error('--skip is for pilots only.');
-  const schedule = flags.includes('--pilot') ? buildPilot({ seed }) : buildCampaign({ seed });
+  const builders = cameraReady ? [buildCameraReady, buildCameraReadyPilot] : [buildCampaign, buildPilot];
+  const schedule = builders[flags.includes('--pilot') ? 1 : 0]({ seed });
   schedule.runs = schedule.runs.filter((r) => !skipped.includes(r.cell)).map((r, i) => ({ ...r, sequence: i + 1 }));
   schedule.expectedRunCount = schedule.runs.length;
   json('campaign-schedule.json', schedule);
