@@ -67,6 +67,16 @@ function writeJson(file, value) {
   writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
 }
 
+// `docker compose wait` fails if a one-time container has already finished, so on failure
+// its real exit code decides.
+function waitForOneShot(service) {
+  const waited = spawnSync('docker', compose('wait', service), { encoding: 'utf8', env: { ...process.env, COMPOSE_PROFILES: '' } });
+  if (waited.status === 0) return;
+  const listed = command('docker', compose('ps', '-a', '--format', 'json', service), { capture: true }).trim().split('\n').filter(Boolean).map(JSON.parse).flat();
+  if (listed.length === 1 && listed[0].State === 'exited' && listed[0].ExitCode === 0) return;
+  throw new Error(`${service} did not finish successfully: ${String(waited.stderr ?? '').trim()} ${listed.map((c) => `${c.State} (${c.ExitCode})`).join(', ')}`);
+}
+
 function command(program, args, options = {}) {
   const result = spawnSync(program, args, {
     encoding: 'utf8',
@@ -473,7 +483,7 @@ async function runOne(run) {
     writeJson(path.join(resultDirectory, 'clean-start.json'), cleanStart);
     servicesStarted = true;
     command('docker', compose('--profile', run.composeProfile, 'up', '-d', ...(frozenImages ? ['--no-build', '--pull', 'never'] : ['--build']), 'postgres', 'toxiproxy', 'toxiproxy-init'));
-    command('docker', compose('wait', 'toxiproxy-init'));
+    waitForOneShot('toxiproxy-init');
     command('node', ['scripts/toxiproxy-controller.mjs', 'clear-latency']);
     command('docker', compose('run', ...(frozenImages ? [] : ['--build']), '--rm', '-T', '--no-deps', '-e', 'EXPERIMENT_RESET=confirmed', run.composeProfile, 'node', 'scripts/reset-experiment-database.mjs'));
     command('docker', compose('--profile', run.composeProfile, '--profile', 'observability', 'up', '-d', ...(frozenImages ? ['--no-build', '--pull', 'never'] : ['--build'])));

@@ -66,6 +66,8 @@ Start one implementation and open `/docs`:
 | `docker compose --profile rest-async up -d` | http://localhost:8082/docs |
 | `docker compose --profile kafka-async up -d` | http://localhost:8084/docs |
 
+Run one design at a time. Under Docker both use the same database, and each would pick up the other's unfinished transfers. Before you switch, run `docker compose --profile '*' down -v`, which stops the containers and deletes their data. Run it before the steps below too, because they use the same ports.
+
 The page reads `contracts/openapi.yaml`. It covers the transfer API, read-only checks such as `/admin/invariants` (the ledger checks), and two demo controls. Swagger UI loads from a CDN.
 
 ## Run the system yourself

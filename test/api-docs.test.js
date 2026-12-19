@@ -51,9 +51,11 @@ test('allows CORS only for localhost pages', () => {
   assert.equal(foreign.headers['access-control-allow-origin'], undefined);
 });
 
-test('the spec lists the REST and Kafka servers', async () => {
+test('the spec calls the design that serves the page and points to both', async () => {
   const spec = await readFile(new URL('../contracts/openapi.yaml', import.meta.url), 'utf8');
-  assert.match(spec, /url: http:\/\/localhost:8082/);
-  assert.match(spec, /url: http:\/\/localhost:8084/);
+  // Swagger UI ignores the top server menu once an operation shows its own, so only "/" is listed.
+  assert.deepEqual([...spec.matchAll(/^  - url: (.*)$/gm)].map((m) => m[1]), ['/']);
+  assert.match(spec, /localhost:8082\/docs/);
+  assert.match(spec, /localhost:8084\/docs/);
   assert.match(spec, /\/admin\/invariants:/);
 });

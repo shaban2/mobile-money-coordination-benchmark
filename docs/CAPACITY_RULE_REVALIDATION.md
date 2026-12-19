@@ -52,7 +52,7 @@ node --test test/capacity-rule-revalidation.test.js
 node --test test/*.test.js
 ```
 
-The revalidation command outputs `REVALIDATED_LAUNCH_HOLD_REMAINS` and exits **2** deliberately; exit 1 would indicate a mathematical-reference mismatch. The saved [machine-readable report](../.research/capacity_rule_revalidation_2026-09-21.json) includes fixture/code SHA-256 hashes, every family tally and counterexamples. Re-running the command with unchanged files reproduces the report exactly.
+The revalidation command outputs `REVALIDATED_LAUNCH_HOLD_REMAINS` and exits **2** deliberately; exit 1 would indicate a mathematical-reference mismatch. The saved machine-readable report (`.research/capacity_rule_revalidation_2026-09-21.json`, private archive only) includes fixture/code SHA-256 hashes, every family tally and counterexamples. Re-running the command with unchanged files reproduces the report exactly.
 
 No runtime evaluator, frozen protocol, launch permission, run duration, historical result or Docker service was changed by this revalidation. The original v1 launch hold remains in force for both v1 and the candidate. Database integration and Docker engineering checks are still pending; no live experiment was started.
 

@@ -6,15 +6,13 @@ info:
     A small GSMA-informed research profile for one synthetic person-to-person
     transfer. It is not the full GSMA Mobile Money API and does not claim
     conformance or certification.
+
+    This page calls the design that serves it. Run one design at a time and open
+    its own page: REST orchestration at http://localhost:8082/docs, Kafka choreography at
+    http://localhost:8084/docs, or the local process at http://localhost:8080/docs.
 servers:
   - url: /
     description: The design serving this page
-  - url: http://localhost:8082
-    description: REST orchestration (docker compose --profile rest-async up)
-  - url: http://localhost:8084
-    description: Kafka choreography (docker compose --profile kafka-async up)
-  - url: http://localhost:8080
-    description: Local process (npm start)
 tags:
   - name: Transfers
     description: The public P2P transfer API that both designs share.
@@ -31,7 +29,8 @@ paths:
       description: >-
         Returns HTTP 202 at once with status PENDING. Read the final result with
         GET /v1/transfers/{transferId}. Sending the same Idempotency-Key again
-        returns the original transfer instead of creating a new one.
+        returns the original transfer instead of creating a new one. Change the
+        key for each new transfer.
       parameters:
         - name: Idempotency-Key
           in: header
@@ -191,12 +190,13 @@ paths:
       operationId: setProviderAvailability
       summary: Make the provider adapter unavailable or available again
       description: >-
-        Simulates a provider outage. Set available to false, create transfers,
-        then set it back to true and watch them finish. This works only when the
-        app runs on its own (npm start, port 8080). Under Docker the adapter is a
-        separate container and this returns 409. Use
-        "docker compose stop adapter-service" and "docker compose start
-        adapter-service" instead.
+        Simulates a provider outage when the app runs on its own (port 8080).
+        Set available to false and create a transfer. It ends as FAILED with
+        ADAPTER_UNAVAILABLE, because the app on its own does not retry. Set it
+        back to true for new transfers to complete. Under Docker the adapter is a
+        separate container and this returns 409. There, run "docker compose stop
+        adapter-service", create a transfer, then run "docker compose start
+        adapter-service". The transfer waits and then completes.
       requestBody:
         required: true
         content:
